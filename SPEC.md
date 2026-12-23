@@ -4,7 +4,7 @@
 
 Build a festive, easy-to-use Christmas treasure hunt for family members roughly 28–80 years old. The hunt takes place in and around the house. Players use four hidden A4 clue sheets and a website to enter codes, reveal the next puzzle or location, and eventually reach a Christmas greeting or treasure.
 
-The current website is a playable prototype. Demo wording, locations, puzzles, and codes are placeholders unless explicitly marked as a confirmed requirement below.
+The current website is a playable implementation. Example locations, puzzles, and codes are placeholders unless explicitly marked as a confirmed requirement below.
 
 ## Confirmed requirements
 
@@ -19,7 +19,7 @@ The current website is a playable prototype. Demo wording, locations, puzzles, a
 - After all five stars are collected, show: **“Fijne kerstdagen en heel veel liefs <3”**. Hide solved puzzle cards with a graceful animation, hide their answer fields, and hide the shared code form after all five stars are collected.
 - Show clear feedback for correct, incorrect, and empty code submissions. Animate a collected star flying from the solved puzzle or shared code field to the collection while scrolling the page upward; respect `prefers-reduced-motion`.
 - The final greeting is a large, festive view that hides most game content after the last star is collected.
-- Make a host-facing overview of all codes easy to edit and provide an overview/print preview of four individual A4 sheets.
+- Make a host-facing overview of all codes and four hiding places easy to edit, and provide an overview/print preview of four individual A4 sheets. The final hiding place is encoded in the secret message on sheet 1; the complete substitution key is split across sheets 2 and 3.
 - Keep the page responsive, legible, and accessible, with large controls and clear contrast. Do not deploy or publish the prototype unless explicitly requested.
 
 ## Game flow
@@ -70,11 +70,11 @@ The host code editor validates formats and requires all codes to be distinct aft
 
 - The normal player page hides the code editor and A4 previews.
 - Add `?host=1` to the URL to reveal the host code overview and printable A4 previews.
-- Code edits are saved in the current browser's `localStorage`; a reset control restores the defaults.
+- Code and location edits are saved in the current browser's `localStorage`; reset controls restore the defaults. Settings do not sync to other devices.
 - Game progress is in-memory and resets on page reload; saved code settings remain.
 - Host mode is a convenience, not security. A static page cannot prevent players from inspecting its source or browser storage.
-- The A4 previews are mockups. Remove demo answers and replace all sample clues, locations, and codes before printing for a real hunt.
-- The Dutch DOCX `clue-sheets-demo.docx` contains one A4 page per clue sheet. It uses the same editable demo locations, ciphers, and access codes as the website.
+- The A4 previews use the saved locations and generated cipher/mapping. Print the sheets again after changing locations.
+- The Dutch DOCX `clue-sheets.docx` contains one A4 page per clue sheet as a static printable copy; use the host-page print preview for customized locations.
 
 ## Prototype implementation
 
@@ -85,7 +85,7 @@ The host code editor validates formats and requires all codes to be distinct aft
 ## Decisions still to make
 
 - Replace the Lorem ipsum personal questions and decide how their answers map to the start code.
-- Confirm real hiding places and exact location wording; current demo choices are the hall coat rack, living-room bookcase, kitchen recipe books, and Christmas tree.
+- Confirm real hiding places and exact location wording; the current defaults are the hall coat rack, living-room bookcase, kitchen recipe books, and Christmas tree.
 - Decide whether to keep the 4×4 Sudoku or use a larger grid; finalize the marked-cell colours and reading order.
 - Decide whether the Skittles are physical candies, pictured candies, or another prop, and write clues that determine their order.
 - Confirm whether the four-colour memory game should remain (the prototype now uses four tones and seven increasing rounds) or change to nine colours.

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183d32">
-  <title>De Kerstschattenjacht — demo</title>
+  <title>De Kerstschattenjacht</title>
   <style>
     :root {
       color-scheme: light;
@@ -321,7 +321,6 @@
       <div class="brand-row">
         <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span data-i18n="brand">DE KERSTSCHATTENJACHT</span></div>
         <div class="header-actions">
-          <span class="demo-badge" data-i18n="demoBadge">Prototype · demo</span>
           <button class="language-button" type="button" id="language-toggle" aria-label="Switch language">Frysk</button>
         </div>
       </div>
@@ -331,10 +330,6 @@
           <h1 data-i18n="heroTitle">Klaar om de kerstschat te vinden?</h1>
           <p class="hero-copy" data-i18n="heroCopy">Beantwoord samen vier persoonlijke vragen en maak van de antwoorden één startcode. Daarna brengt elke aanwijzing jullie een stap dichter bij de verrassing.</p>
         </div>
-        <aside class="hero-note">
-          <span aria-hidden="true">✧</span>
-          <p><strong data-i18n="demoTitle">Dit is een demo.</strong><br><span data-i18n="demoCopy">De vragen, locaties en codes zijn voorbeeldkeuzes en kunnen later eenvoudig worden aangepast.</span></p>
-        </aside>
       </div>
     </div>
   </header>
@@ -363,7 +358,7 @@
     </section>
 
     <details class="code-settings host-only hidden">
-      <summary data-i18n="codesSummary">Demo-codeoverzicht aanpassen</summary>
+      <summary data-i18n="codesSummary">Codes aanpassen</summary>
       <div class="settings-content">
         <p data-i18n="codesHelp">Pas de demo-codes aan en sla ze op in deze browser. De cijfers die uit het kleurenspel komen zijn beperkt tot 4, 2, 8 en 6.</p>
         <div class="settings-grid">
@@ -379,6 +374,20 @@
           <div class="setting-row"><label for="setting-edge-answer" data-i18n="codeEdgeAnswer">Randcode / laatste ster</label><input id="setting-edge-answer" data-code-setting="edgeAnswer"></div>
         </div>
         <div class="settings-actions"><button class="primary-button" type="button" id="save-codes" data-i18n="saveCodes">Codes opslaan</button><button class="secondary-button" type="button" id="reset-codes" data-i18n="resetCodes">Herstel demo-codes</button><p class="settings-message" id="settings-feedback" role="status"></p></div>
+      </div>
+    </details>
+
+    <details class="location-settings host-only hidden">
+      <summary data-i18n="locationsSettingsSummary">Verstopplekken aanpassen</summary>
+      <div class="settings-content">
+        <p data-i18n="locationsSettingsHelp">Vul de vindplaatsen van de vier cluebladen in. De laatste plek wordt versleuteld op clueblad 1. Dit wordt alleen op dit apparaat opgeslagen; print de cluebladen opnieuw na een wijziging.</p>
+        <div class="settings-grid">
+          <div class="setting-row"><label for="setting-location-1" data-i18n="location1Label">Verstopplek clueblad 1</label><input id="setting-location-1" data-location-setting="location1" maxlength="100"></div>
+          <div class="setting-row"><label for="setting-location-2" data-i18n="location2Label">Verstopplek clueblad 2</label><input id="setting-location-2" data-location-setting="location2" maxlength="100"></div>
+          <div class="setting-row"><label for="setting-location-3" data-i18n="location3Label">Verstopplek clueblad 3</label><input id="setting-location-3" data-location-setting="location3" maxlength="100"></div>
+          <div class="setting-row"><label for="setting-location-4" data-i18n="location4Label">Clueblad 4 · tekst na “KIJK”</label><input id="setting-location-4" data-location-setting="location4" maxlength="100"></div>
+        </div>
+        <div class="settings-actions"><button class="primary-button" type="button" id="save-locations" data-i18n="saveLocations">Locaties opslaan</button><button class="secondary-button" type="button" id="reset-locations" data-i18n="resetLocations">Herstel standaardplekken</button><p class="settings-message" id="locations-feedback" role="status"></p></div>
       </div>
     </details>
 
@@ -403,9 +412,9 @@
     <section id="hunt-stage" class="hidden" aria-labelledby="locations-title">
       <section class="location-group card" aria-labelledby="locations-title">
         <h3 class="location-group-title" id="locations-title" data-i18n="locationsTitle">Locatieaanwijzingen</h3>
-        <div class="location-clue" id="first-location"><p class="location-label" data-i18n="firstLocationLabel">Eerste locatie · demo</p><h4 data-i18n="firstLocation">Bij de kapstok in de hal</h4><p data-i18n="firstLocationCopy">Zoek daar naar A4-blad 1 met de sudoku.</p></div>
-        <div class="location-clue hidden" id="second-location"><p class="location-label" data-i18n="secondLocationLabel">Tweede aanwijzing</p><h4 data-i18n="secondLocation">Bij de boekenkast in de woonkamer</h4><p data-i18n="secondLocationCopy">De geheime tekst op clueblad 1 wijst ook naar deze plek.</p></div>
-        <div class="location-clue hidden" id="third-location"><p class="location-label" data-i18n="thirdLocationLabel">Locatie 3 · demo</p><h4 data-i18n="thirdLocation">Bij de receptenboeken in de keuken</h4><p data-i18n="thirdLocationCopy">Zoek daar naar A4-blad 3 met het kleurgeheugenspel.</p></div>
+        <div class="location-clue" id="first-location"><p class="location-label" data-i18n="firstLocationLabel">Eerste verstopplek</p><h4 data-i18n="firstLocation" data-location-display="location1">Bij de kapstok in de hal</h4><p data-i18n="firstLocationCopy">Zoek daar naar A4-blad 1 met de sudoku.</p></div>
+        <div class="location-clue hidden" id="second-location"><p class="location-label" data-i18n="secondLocationLabel">Tweede verstopplek</p><h4 data-i18n="secondLocation" data-location-display="location2">Bij de boekenkast in de woonkamer</h4><p data-i18n="secondLocationCopy">Zoek daar naar A4-blad 2 met de Skittles-puzzel.</p></div>
+        <div class="location-clue hidden" id="third-location"><p class="location-label" data-i18n="thirdLocationLabel">Derde verstopplek</p><h4 data-i18n="thirdLocation" data-location-display="location3">Bij de receptenboeken in de keuken</h4><p data-i18n="thirdLocationCopy">Zoek daar naar A4-blad 3 met het kleurgeheugenspel.</p></div>
         <div class="location-clue hidden" id="fourth-location"><p class="location-label" data-i18n="fourthLocationLabel">Locatie 4 · eindhint</p><h4 data-i18n="fourthLocation">Ontcijfer de geheime tekst op clueblad 1</h4><p data-i18n="fourthLocationCopy">Gebruik de lettercode op cluebladen 2 en 3. De boodschap wijst naar de laatste locatie.</p></div>
       </section>
 
@@ -424,7 +433,6 @@
       <div id="other-clues" class="hidden">
         <div class="section-heading">
           <div><p class="section-kicker" data-i18n="nextKicker">Ga verder met de andere cluebladen</p><h2 data-i18n="nextTitle">De volgende puzzels</h2><p data-i18n="nextCopy">De demo-antwoorden komen uit de voorbeeldpuzzels op de vier A4-bladen.</p></div>
-          <span class="section-tag" data-i18n="demoOnly">Voorbeeldcodes</span>
         </div>
         <div class="puzzle-grid">
           <article class="card puzzle-card hidden" data-progress="skittles">
@@ -478,7 +486,7 @@
     <details class="paper-details host-only hidden" id="paper-details">
       <summary data-i18n="paperSummary">Bekijk het ontwerp van de vier A4-cluebladen</summary>
       <div class="paper-content">
-        <div class="paper-intro"><span data-i18n="paperIntro">Hostvoorbeeld: de toegangscodes staan op deze voorbeeldbladen. In de printweergave krijgt ieder clueblad een eigen A4-pagina.</span><button class="secondary-button paper-print-button" type="button" id="print-papers" data-i18n="printPapers">Print de vier cluebladen</button></div>
+        <div class="paper-intro"><span data-i18n="paperIntro">Elk clueblad krijgt een eigen A4-pagina. Print de bladen opnieuw nadat je locaties of codes hebt aangepast.</span><button class="secondary-button paper-print-button" type="button" id="print-papers" data-i18n="printPapers">Print de vier cluebladen</button></div>
         <div class="paper-grid">
           <article class="a4-sheet">
             <div class="paper-edge"><span data-i18n="sheetOne">Clueblad 1 · sudoku</span><span class="edge-letter">N</span></div>
@@ -486,9 +494,9 @@
             <h3 data-i18n="paperOneTitle">De gekleurde vakjes</h3>
             <p data-i18n="paperOneCopy">Los de sudoku op. Noteer daarna de kleuren van de vijf gemarkeerde vakjes van links naar rechts en van boven naar beneden. Voer de kleurnamen als code in.</p>
             <div class="paper-sudoku" aria-label="Voorbeeld van een vier-bij-vier sudoku met vijf gekleurde lege vakjes"><span>1</span><span class="marked"></span><span>3</span><span>4</span><span>3</span><span>4</span><span>1</span><span class="marked"></span><span class="marked"></span><span>1</span><span>4</span><span>3</span><span>4</span><span>3</span><span class="marked"></span><span class="marked"></span></div>
-            <p data-i18n="paperOneNote">Markeringen in dit voorbeeld zijn goudkleurig. Het echte raster en de kleuren zijn nog aanpasbaar.</p>
+            <p data-i18n="paperOneNote">Lees de kleuren van de vijf gemarkeerde lege vakjes in volgorde.</p>
             <p data-i18n="paperSecretLabel">Geheime tekst, ontcijfer deze met de lettermapping op de andere bladen:</p>
-            <div class="cipher-text paper-secret-text">ALCA ELC SV AVFMQEBBZ</div>
+            <div class="cipher-text paper-secret-text" id="paper-secret-text">ALCA ELC SV AVFMQEBBZ</div>
             <div class="paper-footer" data-i18n="paperFooter">Kerstschattenjacht · voorbeeldblad</div>
           </article>
           <article class="a4-sheet">
@@ -497,7 +505,7 @@
             <h3 data-i18n="paperTwoTitle">Tel en zet op volgorde</h3>
             <p data-i18n="paperTwoCopy">Tel de Skittles en gebruik de aanwijzingen op dit blad om de kleuren in de juiste volgorde te zetten.</p>
             <div class="paper-illustration" aria-label="Vijf gekleurde Skittles"><span class="skittle">GROEN</span><span class="skittle">GEEL</span><span class="skittle">ORANJE</span><span class="skittle">ROOD</span><span class="skittle">PAARS</span></div>
-            <div class="paper-key" data-i18n="mappingTwo">Lettercode, deel 1:<br>A:H · B:E · C:I · D:S · E:V · F:K · G:A · H:R · I:L</div>
+            <div class="paper-key" data-i18n="mappingTwo" data-location-mapping="first">Lettercode, deel 1</div>
             <div class="paper-footer" data-i18n="paperFooter">Kerstschattenjacht · voorbeeldblad</div>
           </article>
           <article class="a4-sheet">
@@ -508,7 +516,7 @@
             <div class="paper-memory-dots" aria-label="Koraal, blauw, groen en goud"><span></span><span></span><span></span><span></span></div>
             <div class="paper-mapping"><span data-i18n="mapCoral">Koraal = 4</span><span data-i18n="mapBlue">Blauw = 2</span><span data-i18n="mapGreen">Groen = 8</span><span data-i18n="mapGold">Goud = 6</span></div>
             <p data-i18n="paperThreeHint">Elke ronde heeft een nieuwe reeks: eerst 1 kleur, daarna 2, en zo verder tot 7. Na een fout mag je de huidige reeks opnieuw bekijken.</p>
-            <div class="paper-key" data-i18n="mappingThree">Lettercode, deel 2:<br>J:N · K:D · L:C · M:Z · N:Y · O:B · P:T · Q:O · R:F</div>
+            <div class="paper-key" data-i18n="mappingThree" data-location-mapping="second">Lettercode, deel 2</div>
             <div class="paper-footer" data-i18n="paperFooter">Kerstschattenjacht · voorbeeldblad</div>
           </article>
           <article class="a4-sheet">
@@ -523,9 +531,8 @@
         </div>
       </div>
     </details>
-    <p class="footnote" data-i18n="footnote">Alle vragen, locaties, toegangscodes en puzzelantwoorden zijn demo-inhoud. Pas ze aan voordat je de echte speurtocht speelt.</p>
   </main>
-  <footer><div class="footer-inner"><strong data-i18n="footerStrong">Samen op zoek naar de kerstschat.</strong> <span data-i18n="footerCopy">Een prototype voor familieleden van ongeveer 28–80 jaar; de voorbeeldinhoud is makkelijk te vervangen.</span></div></footer>
+  <footer><div class="footer-inner"><strong data-i18n="footerStrong">Samen op zoek naar de kerstschat.</strong> <span data-i18n="footerCopy">Een kerstspel voor familie en vrienden.</span></div></footer>
 
   <script>
     (() => {
@@ -636,6 +643,73 @@
         sheetTwo: "Clueblêd 2 · Skittles", paperTwoCopy: "Tel de Skittles en brûk de oanwizingen op dit blêd om de kleuren yn de goede folchoarder te setten. In goed antwurd lit lokaasje 3 sjen."
       });
 
+      Object.assign(translations.nl, {
+        codesSummary: "Codes aanpassen",
+        codesHelp: "Pas codes aan en bewaar ze in deze browser. De zevencijfercode bestaat uit de cijfers 4, 2, 8 en 6.",
+        resetCodes: "Herstel standaardcodes",
+        locationsSettingsSummary: "Verstopplekken aanpassen",
+        locationsSettingsHelp: "Vul de vindplaatsen van de vier cluebladen in. De laatste plek wordt versleuteld op clueblad 1. Dit wordt alleen op dit apparaat opgeslagen; print de cluebladen opnieuw na een wijziging.",
+        location1Label: "Verstopplek clueblad 1",
+        location2Label: "Verstopplek clueblad 2",
+        location3Label: "Verstopplek clueblad 3",
+        location4Label: "Clueblad 4 · tekst na “KIJK”",
+        saveLocations: "Locaties opslaan",
+        resetLocations: "Herstel standaardplekken",
+        locationsSaved: "Verstopplekken opgeslagen in deze browser.",
+        locationsInvalid: "Vul alle vier verstopplekken in.",
+        paperSummary: "Bekijk en print de vier A4-cluebladen",
+        paperIntro: "Elk clueblad krijgt een eigen A4-pagina. Print de bladen opnieuw nadat je locaties of codes hebt aangepast.",
+        paperOneNote: "Lees de kleuren van de vijf gemarkeerde lege vakjes in volgorde.",
+        paperFooter: "Kerstschattenjacht · clueblad",
+        mappingTwo: "Lettercode, deel 1",
+        mappingThree: "Lettercode, deel 2",
+        mappingDirection: "gewone letter → codeletter",
+        firstLocationLabel: "Eerste verstopplek",
+        secondLocationLabel: "Tweede verstopplek",
+        thirdLocationLabel: "Derde verstopplek",
+        firstLocationCopy: "Zoek daar naar A4-blad 1 met de sudoku.",
+        secondLocationCopy: "Zoek daar naar A4-blad 2 met de Skittles-puzzel.",
+        thirdLocationCopy: "Zoek daar naar A4-blad 3 met het kleurgeheugenspel.",
+        sheetTwo: "Clueblad 2 · Skittles",
+        paperTwoCopy: "Tel de Skittles en gebruik de aanwijzingen op dit blad om de kleuren in de juiste volgorde te zetten.",
+        nextCopy: "Los de opdrachten op de vier cluebladen op en verzamel alle sterren.",
+        finishMessage: "Fijne kerstdagen en heel veel liefs <3",
+        footerCopy: "Een kerstspel voor familie en vrienden."
+      });
+      Object.assign(translations.fy, {
+        codesSummary: "Koades oanpasse",
+        codesHelp: "Pas de koades oan en bewarje se yn dizze browser. De koade fan sân sifers brûkt de sifers 4, 2, 8 en 6.",
+        resetCodes: "Standertkoades weromsette",
+        locationsSettingsSummary: "Ferstopplakken oanpasse",
+        locationsSettingsHelp: "Folje de ferstopplakken fan de fjouwer clueblêden yn. It lêste plak wurdt fersifere op clueblêd 1. Dit wurdt allinnich op dit apparaat bewarre; print de clueblêden opnij nei in feroaring.",
+        location1Label: "Ferstopplak clueblêd 1",
+        location2Label: "Ferstopplak clueblêd 2",
+        location3Label: "Ferstopplak clueblêd 3",
+        location4Label: "Clueblêd 4 · tekst nei “KIJK”",
+        saveLocations: "Lokaasjes bewarje",
+        resetLocations: "Standertplakken weromsette",
+        locationsSaved: "Ferstopplakken bewarre yn dizze browser.",
+        locationsInvalid: "Folje alle fjouwer ferstopplakken yn.",
+        paperSummary: "Besjoch en print de fjouwer A4-clueblêden",
+        paperIntro: "Elk clueblêd krijt in eigen A4-side. Print de blêden opnij neidatst lokaasjes of koades oanpast hast.",
+        paperOneNote: "Lês de kleuren fan de fiif markearre lege fakjes yn folchoarder.",
+        paperFooter: "Krystskattejacht · clueblêd",
+        mappingTwo: "Letterkoade, diel 1",
+        mappingThree: "Letterkoade, diel 2",
+        mappingDirection: "gewoane letter → koadeletter",
+        firstLocationLabel: "Earste ferstopplak",
+        secondLocationLabel: "Twadde ferstopplak",
+        thirdLocationLabel: "Tredde ferstopplak",
+        firstLocationCopy: "Sykje dêr nei A4-blêd 1 mei de sudoku.",
+        secondLocationCopy: "Sykje dêr nei A4-blêd 2 mei de Skittles-puzel.",
+        thirdLocationCopy: "Sykje dêr nei A4-blêd 3 mei it kleurûnthâldspul.",
+        sheetTwo: "Clueblêd 2 · Skittles",
+        paperTwoCopy: "Tel de Skittles en brûk de oanwizingen op dit blêd om de kleuren yn de goede folchoarder te setten.",
+        nextCopy: "Los de opdrachten op de fjouwer clueblêden op en sammelje alle stjerren.",
+        finishMessage: "Noflike krystdagen en in soad leafs <3",
+        footerCopy: "In krystspul foar famylje en freonen."
+      });
+
       const defaultCodes = {
         start: "4826", sudokuGate: "731", sudokuAnswer: "CORAL YELLOW GREEN BLUE PURPLE",
         skittlesGate: "582", skittlesAnswer: "GREEN YELLOW ORANGE RED PURPLE",
@@ -643,7 +717,21 @@
         matchGate: "263", matchingAnswer: "375", edgeAnswer: "NOEL"
       };
       const storageKey = "christmas-hunt-codes-v2";
+      const defaultLocations = {
+        location1: "Bij de kapstok in de hal",
+        location2: "Bij de boekenkast in de woonkamer",
+        location3: "Bij de receptenboeken in de keuken",
+        location4: "bij de kerstboom"
+      };
+      const locationStorageKey = "christmas-hunt-locations-v1";
+      const letterSubstitution = Object.freeze({
+        A: "D", B: "E", C: "H", D: "S", E: "V", F: "I", G: "K",
+        H: "N", I: "L", J: "C", K: "A", L: "O", M: "Z", N: "R",
+        O: "B", P: "T", Q: "Y", R: "F", S: "M", T: "Q", U: "G",
+        V: "J", W: "U", X: "P", Y: "X", Z: "W"
+      });
       let codes = { ...defaultCodes };
+      let locations = { ...defaultLocations };
       let language = "nl";
       const t = (key, vars = {}) => {
         let value = translations[language][key] || translations.nl[key] || key;
@@ -660,7 +748,7 @@
       function setLanguage(next) {
         language = next;
         document.documentElement.lang = next === "nl" ? "nl" : "fy";
-        document.title = next === "nl" ? "De Kerstschattenjacht — demo" : "De Krystskattejacht — demo";
+        document.title = next === "nl" ? "De Kerstschattenjacht" : "De Krystskattejacht";
         document.querySelectorAll("[data-i18n]").forEach(element => {
           const value = t(element.dataset.i18n);
           if (element.classList.contains("paper-key")) element.innerHTML = value;
@@ -672,6 +760,7 @@
         document.querySelector(".progress-track").setAttribute("aria-label", next === "nl" ? "Opgeloste stappen" : "Oploste stappen");
         updateStarLabels();
         renderCodePresentation();
+        renderLocationPresentation();
         updateProgress();
       }
       document.getElementById("language-toggle").addEventListener("click", () => setLanguage(language === "nl" ? "fy" : "nl"));
@@ -853,6 +942,37 @@
         currentRound = 0;
         sequence = roundSequences[currentRound];
       }
+      function encodeLocationMessage(location) {
+        const normalized = `KIJK ${location}`
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLocaleUpperCase("nl-NL");
+        return [...normalized].map(letter => letterSubstitution[letter] || letter).join("");
+      }
+      function renderLocationPresentation(syncSettings = false) {
+        if (syncSettings) {
+          document.querySelectorAll("[data-location-setting]").forEach(input => {
+            input.value = locations[input.dataset.locationSetting] || "";
+          });
+        }
+        document.querySelectorAll("[data-location-display]").forEach(element => {
+          element.textContent = locations[element.dataset.locationDisplay];
+        });
+        const secret = document.getElementById("paper-secret-text");
+        if (secret) secret.textContent = encodeLocationMessage(locations.location4);
+        const entries = Object.entries(letterSubstitution);
+        for (const [part, pairs, label] of [
+          ["first", entries.slice(0, 13), t("mappingTwo")],
+          ["second", entries.slice(13), t("mappingThree")]
+        ]) {
+          const element = document.querySelector(`[data-location-mapping="${part}"]`);
+          if (!element) continue;
+          const pairLines = [pairs.slice(0, 7), pairs.slice(7)]
+            .filter(line => line.length)
+            .map(line => line.map(([plain, cipher]) => `${plain}:${cipher}`).join(" · "));
+          element.innerHTML = `${label} (${t("mappingDirection")}):<br>${pairLines.join("<br>")}`;
+        }
+      }
       function loadCodes() {
         try {
           const stored = JSON.parse(localStorage.getItem(storageKey) || "null");
@@ -866,6 +986,18 @@
           }
         } catch {
           codes = { ...defaultCodes };
+        }
+      }
+      function loadLocations() {
+        try {
+          const stored = JSON.parse(localStorage.getItem(locationStorageKey) || "null");
+          if (stored && Object.keys(defaultLocations).every(key =>
+            typeof stored[key] === "string" && stored[key].trim().length > 0
+          )) {
+            locations = Object.fromEntries(Object.keys(defaultLocations).map(key => [key, stored[key].trim()]));
+          }
+        } catch {
+          locations = { ...defaultLocations };
         }
       }
       function saveCodes() {
@@ -901,6 +1033,44 @@
         } catch {
           document.getElementById("settings-feedback").textContent = t("storageError");
           document.getElementById("settings-feedback").className = "settings-message feedback error";
+        }
+      });
+      document.getElementById("save-locations").addEventListener("click", () => {
+        const nextLocations = Object.fromEntries(
+          [...document.querySelectorAll("[data-location-setting]")].map(input => [
+            input.dataset.locationSetting,
+            input.value.trim()
+          ])
+        );
+        const feedback = document.getElementById("locations-feedback");
+        if (Object.values(nextLocations).some(location => !location)) {
+          feedback.textContent = t("locationsInvalid");
+          feedback.className = "settings-message feedback error";
+          return;
+        }
+        try {
+          localStorage.setItem(locationStorageKey, JSON.stringify(nextLocations));
+          locations = nextLocations;
+          renderLocationPresentation(true);
+          feedback.textContent = t("locationsSaved");
+          feedback.className = "settings-message feedback success";
+        } catch {
+          feedback.textContent = t("storageError");
+          feedback.className = "settings-message feedback error";
+        }
+      });
+      document.getElementById("reset-locations").addEventListener("click", () => {
+        try {
+          localStorage.removeItem(locationStorageKey);
+          locations = { ...defaultLocations };
+          renderLocationPresentation(true);
+          const feedback = document.getElementById("locations-feedback");
+          feedback.textContent = t("locationsSaved");
+          feedback.className = "settings-message feedback success";
+        } catch {
+          const feedback = document.getElementById("locations-feedback");
+          feedback.textContent = t("storageError");
+          feedback.className = "settings-message feedback error";
         }
       });
 
@@ -1197,7 +1367,9 @@
       document.getElementById("print-papers").addEventListener("click", () => window.print());
       renderMatchCards();
       loadCodes();
+      loadLocations();
       renderCodePresentation(true);
+      renderLocationPresentation(true);
       if (new URLSearchParams(window.location.search).get("host") === "1") {
         document.querySelectorAll(".host-only").forEach(element => element.classList.remove("hidden"));
       }

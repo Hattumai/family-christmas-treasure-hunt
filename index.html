@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d32">
+  <title>De Kerstschattenjacht — demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --pine: #183d32;
+      --pine-dark: #102d25;
+      --berry: #a53d43;
+      --gold: #bd8a35;
+      --paper: #fffdf7;
+      --cream: #f5f0e4;
+      --ink: #24352e;
+      --muted: #59665f;
+      --line: #ded8c9;
+      --success: #176443;
+      --error: #9c2f35;
+      --shadow: 0 12px 32px rgb(34 45 37 / 8%);
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      font-size: 17px;
+      color: var(--ink);
+      background: var(--cream);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 3px solid #d59a2c;
+      outline-offset: 3px;
+    }
+    .site-header { color: #fffdf7; background: radial-gradient(ellipse at 86% 0%, rgb(220 184 112 / 18%), transparent 34%), var(--pine); }
+    .header-inner, main, .footer-inner { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .header-inner { padding: 22px 0 42px; }
+    .header-lights { position: relative; display: flex; width: min(690px, 100%); justify-content: space-between; margin: -12px auto 16px; padding: 0 10px; }
+    .header-lights::before { position: absolute; top: 5px; right: 0; left: 0; border-top: 2px solid rgb(255 255 255 / 28%); content: ""; }
+    .header-lights span { position: relative; width: 10px; height: 13px; border-radius: 45% 45% 55% 55%; background: var(--bulb); box-shadow: 0 0 10px var(--bulb); animation: twinkle 1.7s ease-in-out infinite alternate; }
+    .header-lights span:nth-child(4n + 1) { --bulb: #f3c45f; }
+    .header-lights span:nth-child(4n + 2) { --bulb: #e87979; animation-delay: .35s; }
+    .header-lights span:nth-child(4n + 3) { --bulb: #82c99a; animation-delay: .7s; }
+    .header-lights span:nth-child(4n) { --bulb: #8bc8e8; animation-delay: 1.05s; }
+    @keyframes twinkle { to { opacity: .58; filter: brightness(.8); } }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 1rem; font-weight: 750; letter-spacing: .02em; }
+    .brand-mark { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgb(255 255 255 / 35%); border-radius: 50%; color: #f0c66f; font-size: 1.3rem; }
+    .header-actions { display: flex; align-items: center; gap: 9px; }
+    .demo-badge, .language-button { border: 1px solid rgb(255 255 255 / 45%); border-radius: 999px; padding: 8px 12px; color: #fff9e9; font-size: .75rem; font-weight: 750; letter-spacing: .04em; }
+    .demo-badge { text-transform: uppercase; }
+    .language-button { background: transparent; letter-spacing: 0; }
+    .language-button:hover { background: rgb(255 255 255 / 12%); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 36px; align-items: end; padding-top: 40px; }
+    .eyebrow { margin: 0 0 12px; color: #f0c66f; font-size: .8rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 720px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.4rem, 6vw, 4.65rem); font-weight: 500; line-height: 1.02; letter-spacing: -.04em; }
+    .hero-copy { max-width: 630px; margin: 18px 0 0; color: #e4ece4; font-size: 1.08rem; line-height: 1.65; }
+    .hero-note { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 14px; color: #f2efe4; font-size: .9rem; line-height: 1.5; }
+    .hero-note span { color: #f0c66f; font-size: 1.2rem; }
+    .hero-note p { margin: 0; }
+    main { padding-bottom: 56px; }
+    .progress-wrap { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 18px; align-items: center; margin: -20px auto 28px; padding: 17px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
+    .progress-label { display: flex; flex-direction: column; gap: 4px; }
+    .progress-label strong { font-size: .98rem; }
+    .progress-label span { color: var(--muted); font-size: .83rem; }
+    .progress-track { flex: 1; max-width: 430px; height: 11px; overflow: hidden; border-radius: 99px; background: #e9e5db; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #45845e, #d2a143); transition: width .35s ease; }
+    .progress-count { min-width: 54px; color: var(--pine); text-align: right; font-weight: 800; }
+    .vault-card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(250px, 1fr); gap: 20px; align-items: center; margin: 0 0 32px; padding: 19px; border: 1px solid #d8c99e; border-radius: 16px; background: linear-gradient(120deg, #fffdf7, #f8f0d9); box-shadow: var(--shadow); }
+    .vault-card h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; font-weight: 600; }
+    .vault-card p { margin: 7px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+    .star-collection { display: flex; justify-content: center; gap: 5px; }
+    .star-slot { display: grid; width: 43px; height: 48px; place-items: center; color: #aaa392; font-size: 2rem; transition: color .25s, transform .25s, text-shadow .25s; }
+    .star-slot.collected { color: #d29a2e; text-shadow: 0 2px 7px rgb(189 138 53 / 35%); transform: translateY(-2px); animation: star-collect .9s cubic-bezier(.2, .8, .2, 1); }
+    @keyframes star-collect {
+      0% { transform: translateY(12px) scale(.2) rotate(-80deg); filter: brightness(1.8); }
+      55% { transform: translateY(-11px) scale(1.5) rotate(210deg); filter: brightness(1.4); }
+      78% { transform: translateY(2px) scale(.88) rotate(320deg); }
+      100% { transform: translateY(-2px) scale(1) rotate(360deg); filter: brightness(1); }
+    }
+    .flying-star { position: absolute; z-index: 20; pointer-events: none; color: #ffd45e; font-size: 2.7rem; text-shadow: 0 0 7px #fff5c5, 0 0 20px #ffc544, 0 0 35px #e58b39; }
+    .vault-entry { display: flex; gap: 7px; }
+    .vault-entry input { width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid #c9c4b8; border-radius: 9px; }
+    .code-settings { margin: 0 0 30px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+    .code-settings summary { padding: 15px 18px; color: var(--pine); font-weight: 800; cursor: pointer; }
+    .settings-content { padding: 0 18px 18px; }
+    .settings-content > p { color: var(--muted); font-size: .87rem; line-height: 1.5; }
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 16px; }
+    .setting-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, .7fr); gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee9dc; }
+    .setting-row label { font-size: .86rem; font-weight: 700; }
+    .setting-row input { width: 100%; padding: 9px 10px; border: 1px solid #c9c4b8; border-radius: 8px; }
+    .settings-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 15px; }
+    .settings-message { margin: 0; color: var(--muted); font-size: .84rem; }
+    .section-heading { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; margin: 42px 0 17px; }
+    .section-heading h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.7rem, 4vw, 2.45rem); font-weight: 500; letter-spacing: -.025em; }
+    .section-heading p { max-width: 610px; margin: 7px 0 0; color: var(--muted); line-height: 1.55; }
+    .section-kicker { margin: 0 0 7px; color: var(--berry); font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .section-tag { flex: 0 0 auto; padding: 7px 11px; border-radius: 999px; background: #e7ecdf; color: var(--pine); font-size: .78rem; font-weight: 750; }
+    .card { border: 1px solid var(--line); border-radius: 17px; background: var(--paper); box-shadow: 0 5px 18px rgb(34 45 37 / 4%); }
+    .warmup-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+    .warmup-card { min-height: 190px; padding: 19px; }
+    .card-topline { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .card-number { display: grid; width: 35px; height: 35px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #edf0e7; color: var(--pine); font-weight: 800; }
+    .status-text { color: var(--muted); font-size: .78rem; font-weight: 700; }
+    .status-text.done { color: var(--success); }
+    .warmup-card h3, .puzzle-card h3 { margin: 0; font-size: 1.02rem; }
+    .warmup-card p { margin: 9px 0 0; color: var(--muted); font-size: .91rem; line-height: 1.5; }
+    .demo-digit { display: inline-flex; gap: 7px; align-items: center; margin-top: 13px !important; padding: 5px 9px; border-radius: 999px; background: #edf0e7; color: var(--pine) !important; font-size: .78rem !important; font-weight: 750; }
+    .code-form { max-width: 590px; margin-top: 19px; padding: 17px; border: 1px solid #d8c99e; border-radius: 14px; background: #fbf6e8; }
+    .code-form label, .gate-form label { display: block; margin-bottom: 8px; font-size: .9rem; font-weight: 750; }
+    .answer-form { display: flex; gap: 8px; }
+    .answer-form input, .text-input { width: 100%; min-width: 0; padding: 12px 13px; border: 1px solid #c9c4b8; border-radius: 10px; background: white; color: var(--ink); }
+    .answer-form input::placeholder, .text-input::placeholder { color: #747d76; }
+    .primary-button { flex: 0 0 auto; padding: 11px 15px; border: 0; border-radius: 10px; background: var(--pine); color: white; font-weight: 750; transition: background .15s ease, transform .15s ease; }
+    .primary-button:hover { background: var(--pine-dark); }
+    .primary-button:active { transform: translateY(1px); }
+    .secondary-button { padding: 9px 12px; border: 1px solid #aeb8ac; border-radius: 9px; background: white; color: var(--pine); font-size: .84rem; font-weight: 750; }
+    .secondary-button:hover { background: #eef2e9; }
+    .feedback { min-height: 1.35em; margin: 8px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.4; }
+    .feedback.success { color: var(--success); font-weight: 700; }
+    .feedback.error { color: var(--error); font-weight: 700; }
+    .feedback:empty { min-height: 0; margin-top: 0; }
+    .hidden { display: none !important; }
+    .location-group { margin: 25px 0 15px; padding: 18px; }
+    .location-group-title { margin: 0 0 13px; color: var(--pine); font-family: Georgia, "Times New Roman", serif; font-size: 1.22rem; }
+    .location-clue + .location-clue { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .location-clue h4 { margin: 0; font-size: 1rem; }
+    .location-clue p:not(.location-label) { margin: 7px 0 0; color: var(--muted); line-height: 1.5; }
+    .location-label { margin-bottom: 7px !important; color: var(--berry) !important; font-size: .76rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .puzzle-card { padding: 21px; }
+    .puzzle-card.just-unlocked { animation: card-reveal .55s ease-out both; }
+    @keyframes card-reveal {
+      from { opacity: 0; transform: translateY(12px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .puzzle-card h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.33rem; font-weight: 600; }
+    .puzzle-card > p, .instructions { margin: 9px 0 15px; color: var(--muted); line-height: 1.55; }
+    .puzzle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .gate-form { margin: 13px 0; padding: 14px; border: 1px dashed #c4b17a; border-radius: 12px; background: #faf6ea; }
+    .entry-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px; align-items: start; }
+    .entry-row .text-input { display: block; }
+    .open-panel { margin-top: 13px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .open-panel.just-unlocked { animation: card-reveal .4s ease-out both; }
+    .sudoku { display: grid; grid-template-columns: repeat(4, 48px); width: max-content; margin: 13px 0; border: 2px solid #273c31; }
+    .sudoku-cell { display: grid; width: 48px; height: 43px; place-items: center; border: 1px solid #90998f; color: var(--ink); font-size: 1.06rem; font-weight: 750; }
+    .sudoku-cell:nth-child(4n + 1) { border-left: 0; }
+    .sudoku-cell:nth-child(4n) { border-right: 0; }
+    .sudoku-cell:nth-child(-n + 4) { border-top: 0; }
+    .sudoku-cell:nth-child(n + 13) { border-bottom: 0; }
+    .sudoku-cell:nth-child(2), .paper-sudoku span:nth-child(2) { background: #efa08d; }
+    .sudoku-cell:nth-child(8), .paper-sudoku span:nth-child(8) { background: #f2d27e; }
+    .sudoku-cell:nth-child(9), .paper-sudoku span:nth-child(9) { background: #9dcc9e; }
+    .sudoku-cell:nth-child(15), .paper-sudoku span:nth-child(15) { background: #9bb9df; }
+    .sudoku-cell:nth-child(16), .paper-sudoku span:nth-child(16) { background: #c4a8d7; }
+    .mapping-fragments { display: grid; gap: 8px; margin: 13px 0; }
+    .mapping-line { padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: #fbfaf5; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .88rem; line-height: 1.5; }
+    .cipher-text { padding: 13px; border-radius: 10px; background: var(--pine); color: white; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 1rem; font-weight: 750; letter-spacing: .1em; line-height: 1.6; overflow-wrap: anywhere; }
+    .game-panel { margin: 13px 0; padding: 14px; border: 1px solid #e3ddcf; border-radius: 13px; background: #faf8f0; }
+    .game-panel-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; }
+    .game-panel-top strong { font-size: .9rem; }
+    .game-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sequence-status { min-height: 1.4em; margin: 11px 0; color: var(--muted); font-size: .85rem; }
+    .sequence-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    .color-button { min-height: 57px; display: grid; place-items: center; border: 3px solid transparent; border-radius: 12px; color: #13231b; font-size: .8rem; font-weight: 800; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 9%); transition: filter .12s, transform .12s, border-color .12s; }
+    .color-button:hover { filter: brightness(1.05); }
+    .color-button:active, .color-button.flash { transform: scale(.96); border-color: #202b25; }
+    .color-button[disabled] { cursor: not-allowed; opacity: .63; }
+    .color-button.coral { background: #f2a28d; }
+    .color-button.blue { background: #a6c4e3; }
+    .color-button.green { background: #a8d1b3; }
+    .color-button.gold { background: #f1d27b; }
+    .match-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
+    .match-card { min-height: 67px; border: 1px solid #d6cfbf; border-radius: 11px; background: #e9e4d7; color: var(--pine); font-size: 1.8rem; font-weight: 800; }
+    .match-card:hover:not(:disabled) { transform: translateY(-2px); background: #dfd7c6; }
+    .match-card.revealed, .match-card.matched { background: white; }
+    .match-card.matched { border-color: #83b395; box-shadow: inset 0 0 0 2px #cce5d2; }
+    .match-card:disabled { cursor: default; }
+    .use-code { display: none; margin: 3px 0 12px; }
+    .use-code.visible { display: inline-flex; }
+    .end-message { position: relative; display: none; width: min(880px, 100%); min-height: min(64vh, 570px); overflow: hidden; place-items: center; margin: 30px auto; padding: clamp(32px, 8vw, 82px); border: 2px solid #d9b85f; border-radius: 30px; background: radial-gradient(ellipse at 50% 0%, rgb(255 222 130 / 20%), transparent 42%), linear-gradient(145deg, #1d503f, #102d25 72%); box-shadow: 0 22px 70px rgb(24 61 50 / 25%), inset 0 0 0 8px rgb(255 255 255 / 5%); color: #fff8df; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.1rem, 7vw, 5rem); font-weight: 700; line-height: 1.12; text-align: center; text-wrap: balance; }
+    .end-message.visible { display: grid; }
+    .final-lights { position: absolute; top: 22px; left: 50%; display: flex; gap: clamp(15px, 5vw, 44px); transform: translateX(-50%); }
+    .final-lights span { width: 12px; height: 17px; border-radius: 45%; background: var(--bulb); box-shadow: 0 0 18px 5px var(--bulb); animation: twinkle .85s ease-in-out infinite alternate; }
+    .final-lights span:nth-child(3n + 1) { --bulb: #f3c45f; }
+    .final-lights span:nth-child(3n + 2) { --bulb: #eb7979; animation-delay: .28s; }
+    .final-lights span:nth-child(3n) { --bulb: #81c996; animation-delay: .56s; }
+    .final-tree { position: absolute; bottom: 20px; font-size: clamp(2.8rem, 8vw, 5rem); filter: drop-shadow(0 4px 8px rgb(0 0 0 / 25%)); }
+    .final-tree.left { left: clamp(15px, 5vw, 55px); }
+    .final-tree.right { right: clamp(15px, 5vw, 55px); }
+    body.game-finished .site-header,
+    body.game-finished .progress-wrap,
+    body.game-finished #warmup-section,
+    body.game-finished #hunt-stage,
+    body.game-finished .host-only,
+    body.game-finished .footnote,
+    body.game-finished footer { display: none !important; }
+    body.game-finished main { display: grid; width: min(940px, calc(100% - 28px)); min-height: 100vh; align-items: center; padding: 20px 0; }
+    body.game-finished #vault-section { display: block !important; width: min(430px, 100%); margin: 0 auto; padding: 0; border: 0; background: transparent; box-shadow: none; }
+    body.game-finished #vault-section > div:first-child,
+    body.game-finished #vault-section > form { display: none !important; }
+    body.game-finished #star-collection { gap: 12px; }
+    .paper-details { margin-top: 45px; border: 1px solid #d8c99e; border-radius: 16px; background: #fbf6e8; box-shadow: var(--shadow); }
+    .paper-details summary { padding: 19px 21px; color: var(--pine); font-weight: 800; cursor: pointer; }
+    .paper-content { padding: 0 20px 22px; }
+    .paper-intro { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 0 0 18px; color: var(--muted); line-height: 1.5; }
+    .paper-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .a4-sheet { position: relative; display: flex; min-height: 620px; flex-direction: column; overflow: hidden; padding: 27px 28px 20px; border: 1px solid #d8d1bf; background: #fffefa; box-shadow: 0 7px 17px rgb(34 45 37 / 10%); }
+    .paper-edge { display: flex; justify-content: space-between; align-items: center; margin: -27px -28px 20px; padding: 8px 16px; border-bottom: 1px solid #e4dece; background: #f8f3e7; color: var(--muted); font-size: .72rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+    .edge-letter { color: var(--berry); font-family: Georgia, "Times New Roman", serif; font-size: 1.55rem; }
+    .paper-gate { align-self: flex-start; margin: 0 0 18px; padding: 7px 11px; border: 1px dashed var(--berry); border-radius: 8px; color: var(--berry); font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .a4-sheet h3 { margin: 0 0 8px; color: var(--pine); font-family: Georgia, "Times New Roman", serif; font-size: 1.55rem; }
+    .a4-sheet p { color: #505d54; font-size: .88rem; line-height: 1.55; }
+    .paper-sudoku { display: grid; grid-template-columns: repeat(4, 1fr); width: min(100%, 240px); margin: 20px auto; border: 2px solid var(--pine); }
+    .paper-sudoku span { display: grid; aspect-ratio: 1; place-items: center; border: 1px solid #b7b9ae; color: var(--pine); font-weight: 750; }
+    .paper-sudoku span:nth-child(4n + 1) { border-left: 0; }
+    .paper-sudoku span:nth-child(4n) { border-right: 0; }
+    .paper-sudoku span:nth-child(-n + 4) { border-top: 0; }
+    .paper-sudoku span:nth-child(n + 13) { border-bottom: 0; }
+    .paper-sudoku span.marked { box-shadow: inset 0 0 0 2px rgb(34 45 37 / 13%); }
+    .paper-illustration { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; align-items: end; margin: 25px 0; }
+    .skittle { display: grid; min-height: 64px; place-items: center; padding: 3px; border: 2px solid rgb(0 0 0 / 13%); border-radius: 50%; color: #26342c; font-size: .54rem; font-weight: 800; line-height: 1.05; text-align: center; overflow-wrap: anywhere; box-shadow: inset 0 2px 3px rgb(255 255 255 / 45%), 0 2px 3px rgb(0 0 0 / 10%); }
+    .skittle:nth-child(1) { background: #9dcc9e; }
+    .skittle:nth-child(2) { background: #f2d27e; }
+    .skittle:nth-child(3) { background: #efad7c; }
+    .skittle:nth-child(4) { background: #e89a9a; }
+    .skittle:nth-child(5) { background: #c4a8d7; }
+    .paper-mapping { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 17px 0; }
+    .paper-mapping span { padding: 10px 4px; border: 1px solid var(--line); border-radius: 8px; background: #faf8f0; text-align: center; font-size: .8rem; font-weight: 700; }
+    .paper-memory-dots { display: flex; justify-content: center; gap: 8px; margin: 22px 0; }
+    .paper-memory-dots span { width: 36px; height: 36px; border-radius: 50%; }
+    .paper-memory-dots span:nth-child(1) { background: #e76f51; }
+    .paper-memory-dots span:nth-child(2) { background: #4a80bd; }
+    .paper-memory-dots span:nth-child(3) { background: #4c9a70; }
+    .paper-memory-dots span:nth-child(4) { background: #e3b83f; }
+    .paper-pairs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 18px 0; }
+    .paper-pairs span { display: grid; min-height: 55px; place-items: center; border: 1px dashed #c7b995; border-radius: 10px; background: #faf7ed; font-size: 1.45rem; }
+    .paper-key { margin-top: auto; padding: 11px; border-radius: 8px; background: #f4f0e5; color: #505d54; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .71rem; line-height: 1.6; overflow-wrap: anywhere; }
+    .paper-footer { margin-top: 15px; padding-top: 10px; border-top: 1px solid #e6e1d5; color: #737b72; font-size: .7rem; text-align: center; }
+    .footnote { margin: 24px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.55; }
+    footer { border-top: 1px solid var(--line); background: #efeadf; }
+    .footer-inner { padding: 21px 0 28px; color: var(--muted); font-size: .83rem; line-height: 1.55; }
+    .footer-inner strong { color: var(--pine); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 900px) { .warmup-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 900px) {
+      .vault-card { grid-template-columns: 1fr 1fr; }
+      .vault-entry { grid-column: 1 / -1; }
+    }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 22px; padding-top: 34px; }
+      .hero-note { max-width: 520px; }
+      .puzzle-grid, .paper-grid, .settings-grid { grid-template-columns: 1fr; }
+      .vault-card { grid-template-columns: 1fr; }
+      .vault-entry { grid-column: auto; }
+      .final-card { grid-template-columns: 1fr; }
+      .a4-sheet { min-height: 570px; }
+    }
+    @media (max-width: 520px) {
+      :root { font-size: 16px; }
+      .header-inner, main, .footer-inner { width: min(100% - 28px, 1120px); }
+      .header-inner { padding-bottom: 34px; }
+      .brand-row { align-items: flex-start; }
+      .brand { font-size: .82rem; }
+      .brand-mark { width: 34px; height: 34px; }
+      .header-actions { flex-direction: column; align-items: flex-end; }
+      .demo-badge, .language-button { font-size: .67rem; }
+      .hero { padding-top: 29px; }
+      .progress-wrap { flex-wrap: wrap; margin-top: -17px; padding: 14px; }
+      .progress-track { order: 3; flex-basis: 100%; max-width: none; }
+      .section-heading { align-items: flex-start; }
+      .section-tag { margin-top: 5px; }
+      .warmup-grid { grid-template-columns: 1fr; }
+      .warmup-card { min-height: 0; }
+      .answer-form { flex-wrap: wrap; }
+      .answer-form input, .answer-form .primary-button { flex-basis: 100%; width: 100%; }
+      .entry-row { grid-template-columns: 1fr; }
+      .entry-row .primary-button { width: 100%; }
+      .sudoku { grid-template-columns: repeat(4, 42px); }
+      .sudoku-cell { width: 42px; height: 40px; }
+      .sequence-buttons { gap: 6px; }
+      .color-button { min-height: 53px; font-size: .72rem; }
+      .match-card { min-height: 60px; }
+      .paper-content { padding-inline: 12px; }
+      .a4-sheet { min-height: 540px; padding-inline: 20px; }
+      .paper-edge { margin-inline: -20px; }
+      body.game-finished main { width: calc(100% - 20px); }
+      .end-message { min-height: 70vh; border-radius: 22px; }
+      .header-lights { margin-bottom: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: white; }
+      body * { visibility: hidden !important; }
+      #paper-details, #paper-details * { visibility: visible !important; }
+      #paper-details { position: absolute; inset: 0; width: 100%; margin: 0; border: 0; box-shadow: none; background: white; }
+      #paper-details summary, .paper-intro, .paper-print-button { display: none !important; }
+      .paper-details:not([open]) .paper-content { display: block !important; }
+      .paper-content { padding: 0; }
+      .paper-grid { display: block; }
+      .a4-sheet { width: 210mm; height: 297mm; min-height: 297mm; padding: 16mm 17mm 12mm; border: 0; box-shadow: none; break-after: page; page-break-after: always; }
+      .a4-sheet:last-child { break-after: auto; page-break-after: auto; }
+      .paper-edge { margin: -16mm -17mm 12mm; padding: 5mm 10mm; }
+      .paper-sudoku { width: 82mm; }
+      .paper-sudoku span { font-size: 16pt; }
+      .skittle { height: 30mm; }
+      .paper-mapping span, .paper-key { font-size: 10pt; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="brand-row">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span data-i18n="brand">DE KERSTSCHATTENJACHT</span></div>
+        <div class="header-actions">
+          <span class="demo-badge" data-i18n="demoBadge">Prototype · demo</span>
+          <button class="language-button" type="button" id="language-toggle" aria-label="Switch language">Frysk</button>
+        </div>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">Een klein mysterie, veel kerstgezelligheid</p>
+          <h1 data-i18n="heroTitle">Klaar om de kerstschat te vinden?</h1>
+          <p class="hero-copy" data-i18n="heroCopy">Beantwoord samen vier persoonlijke vragen en maak van de antwoorden één startcode. Daarna brengt elke aanwijzing jullie een stap dichter bij de verrassing.</p>
+        </div>
+        <aside class="hero-note">
+          <span aria-hidden="true">✧</span>
+          <p><strong data-i18n="demoTitle">Dit is een demo.</strong><br><span data-i18n="demoCopy">De vragen, locaties en codes zijn voorbeeldkeuzes en kunnen later eenvoudig worden aangepast.</span></p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="progress-wrap" aria-label="Spelvoortgang">
+      <div class="progress-label"><strong data-i18n="progressTitle">Voortgang van jullie team</strong><span data-i18n="progressCopy">Startcode · eerste aanwijzing · geheime boodschap</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Opgeloste stappen" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="progress-fill"></div></div>
+      <div class="progress-count" aria-live="polite">0 / 6</div>
+    </div>
+
+    <section class="vault-card hidden" id="vault-section" aria-labelledby="vault-title">
+      <div><h2 id="vault-title" data-i18n="vaultTitle">Sterren verzamelen</h2><p data-i18n="vaultCopy">Voer hier een gevonden code in. Toegangscodes openen een puzzel; elk goed antwoord verzamelt één ster.</p></div>
+      <div class="star-collection" id="star-collection" role="list" data-i18n-aria-label="starCollectionLabel" aria-label="Verzamelde sterren">
+        <span class="star-slot" data-star="sudoku" role="listitem" aria-label="Sudoku: nog te verzamelen">☆</span>
+        <span class="star-slot" data-star="skittles" role="listitem" aria-label="Skittles: nog te verzamelen">☆</span>
+        <span class="star-slot" data-star="memory" role="listitem" aria-label="Kleurgeheugen: nog te verzamelen">☆</span>
+        <span class="star-slot" data-star="matching" role="listitem" aria-label="Plaatjesmatching: nog te verzamelen">☆</span>
+        <span class="star-slot" data-star="edge" role="listitem" aria-label="Randcode: nog te verzamelen">☆</span>
+      </div>
+      <form id="vault-form">
+        <label class="sr-only" for="vault-code" data-i18n="vaultInputLabel">Voer een gevonden puzzelcode in</label>
+        <div class="vault-entry"><input id="vault-code" autocomplete="off" data-i18n-placeholder="vaultPlaceholder" placeholder="Puzzelcode"><button class="primary-button" type="submit" data-i18n="unlockButton">Ontgrendel</button></div>
+        <p class="feedback" id="vault-feedback" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <details class="code-settings host-only hidden">
+      <summary data-i18n="codesSummary">Demo-codeoverzicht aanpassen</summary>
+      <div class="settings-content">
+        <p data-i18n="codesHelp">Pas de demo-codes aan en sla ze op in deze browser. De cijfers die uit het kleurenspel komen zijn beperkt tot 4, 2, 8 en 6.</p>
+        <div class="settings-grid">
+          <div class="setting-row"><label for="setting-start" data-i18n="codeStart">Startcode</label><input id="setting-start" data-code-setting="start"></div>
+          <div class="setting-row"><label for="setting-sudoku-gate" data-i18n="codeSudokuGate">Toegangscode sudoku</label><input id="setting-sudoku-gate" data-code-setting="sudokuGate"></div>
+          <div class="setting-row"><label for="setting-sudoku-answer" data-i18n="codeSudokuAnswer">Sudoku-antwoord / ster</label><input id="setting-sudoku-answer" data-code-setting="sudokuAnswer"></div>
+          <div class="setting-row"><label for="setting-skittles-gate" data-i18n="codeSkittlesGate">Toegangscode Skittles-puzzel</label><input id="setting-skittles-gate" data-code-setting="skittlesGate"></div>
+          <div class="setting-row"><label for="setting-skittles-answer" data-i18n="codeSkittlesAnswer">Antwoord Skittles-puzzel / ster</label><input id="setting-skittles-answer" data-code-setting="skittlesAnswer"></div>
+          <div class="setting-row"><label for="setting-memory-gate" data-i18n="codeMemoryGate">Toegangscode kleurgeheugen</label><input id="setting-memory-gate" data-code-setting="memoryGate"></div>
+          <div class="setting-row"><label for="setting-memory-answer" data-i18n="codeMemoryAnswer">Zevencijfercode / ster</label><input id="setting-memory-answer" data-code-setting="memoryAnswer" inputmode="numeric" maxlength="7"></div>
+          <div class="setting-row"><label for="setting-match-gate" data-i18n="codeMatchGate">Toegangscode plaatjesmemory</label><input id="setting-match-gate" data-code-setting="matchGate"></div>
+          <div class="setting-row"><label for="setting-match-answer" data-i18n="codeMatchAnswer">Plaatjescode / ster</label><input id="setting-match-answer" data-code-setting="matchingAnswer"></div>
+          <div class="setting-row"><label for="setting-edge-answer" data-i18n="codeEdgeAnswer">Randcode / laatste ster</label><input id="setting-edge-answer" data-code-setting="edgeAnswer"></div>
+        </div>
+        <div class="settings-actions"><button class="primary-button" type="button" id="save-codes" data-i18n="saveCodes">Codes opslaan</button><button class="secondary-button" type="button" id="reset-codes" data-i18n="resetCodes">Herstel demo-codes</button><p class="settings-message" id="settings-feedback" role="status"></p></div>
+      </div>
+    </details>
+
+    <section id="warmup-section" aria-labelledby="warmup-title">
+      <div class="section-heading">
+        <div><p class="section-kicker" data-i18n="warmupKicker">Eerst samen oefenen</p><h2 id="warmup-title" data-i18n="warmupTitle">Vier persoonlijke vragen</h2><p data-i18n="warmupCopy">Beantwoord de vragen in je hoofd of bespreek ze samen. Noteer van elk antwoord één cijfer en voer daarna alleen de complete code in.</p></div>
+        <span class="section-tag" data-i18n="noRush">Geen haast</span>
+      </div>
+      <div class="warmup-grid">
+        <article class="card warmup-card"><div class="card-topline"><span class="card-number">1</span><span class="status-text" data-i18n="thinkAbout">Denk samen na</span></div><h3 data-i18n="question1Title">Een fijne herinnering</h3><p data-i18n="question1">Lorem ipsum dolor sit amet: welke kleine kersttraditie hoort bij jullie familie?</p></article>
+        <article class="card warmup-card"><div class="card-topline"><span class="card-number">2</span><span class="status-text" data-i18n="thinkAbout">Denk samen na</span></div><h3 data-i18n="question2Title">Een bekend gezicht</h3><p data-i18n="question2">Lorem ipsum dolor sit amet: wie begint meestal als eerste aan het kerstdiner?</p></article>
+        <article class="card warmup-card"><div class="card-topline"><span class="card-number">3</span><span class="status-text" data-i18n="thinkAbout">Denk samen na</span></div><h3 data-i18n="question3Title">Iets lekkers</h3><p data-i18n="question3">Lorem ipsum dolor sit amet: welk gerecht mag voor jullie niet ontbreken?</p></article>
+        <article class="card warmup-card"><div class="card-topline"><span class="card-number">4</span><span class="status-text" data-i18n="thinkAbout">Denk samen na</span></div><h3 data-i18n="question4Title">Een kerstwens</h3><p data-i18n="question4">Lorem ipsum dolor sit amet: hoeveel wensen delen jullie met elkaar?</p></article>
+      </div>
+      <form class="code-form" id="start-code-form">
+        <label for="start-code" data-i18n="startCodeLabel">Zet de vier cijfers achter elkaar en voer de startcode in</label>
+        <div class="answer-form"><input id="start-code" inputmode="numeric" autocomplete="off" data-i18n-placeholder="startPlaceholder" placeholder="Voer de code in" aria-describedby="start-feedback"><button class="primary-button" type="submit" data-i18n="startButton">Start de speurtocht</button></div>
+        <p class="feedback" id="start-feedback" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="hunt-stage" class="hidden" aria-labelledby="locations-title">
+      <section class="location-group card" aria-labelledby="locations-title">
+        <h3 class="location-group-title" id="locations-title" data-i18n="locationsTitle">Locatieaanwijzingen</h3>
+        <div class="location-clue" id="first-location"><p class="location-label" data-i18n="firstLocationLabel">Eerste locatie · demo</p><h4 data-i18n="firstLocation">Bij de kapstok in de hal</h4><p data-i18n="firstLocationCopy">Zoek daar naar A4-blad 1 met de sudoku.</p></div>
+        <div class="location-clue hidden" id="second-location"><p class="location-label" data-i18n="secondLocationLabel">Tweede aanwijzing</p><h4 data-i18n="secondLocation">Bij de boekenkast in de woonkamer</h4><p data-i18n="secondLocationCopy">De geheime tekst op clueblad 1 wijst ook naar deze plek.</p></div>
+        <div class="location-clue hidden" id="third-location"><p class="location-label" data-i18n="thirdLocationLabel">Locatie 3 · demo</p><h4 data-i18n="thirdLocation">Bij de receptenboeken in de keuken</h4><p data-i18n="thirdLocationCopy">Zoek daar naar A4-blad 3 met het kleurgeheugenspel.</p></div>
+        <div class="location-clue hidden" id="fourth-location"><p class="location-label" data-i18n="fourthLocationLabel">Locatie 4 · eindhint</p><h4 data-i18n="fourthLocation">Ontcijfer de geheime tekst op clueblad 1</h4><p data-i18n="fourthLocationCopy">Gebruik de lettercode op cluebladen 2 en 3. De boodschap wijst naar de laatste locatie.</p></div>
+      </section>
+
+      <div class="puzzle-grid sudoku-grid" style="margin-top:15px">
+        <article class="card puzzle-card hidden" id="sudoku-card" data-progress="sudoku">
+          <div class="card-topline"><span class="card-number">1</span><span class="status-text" data-i18n="sudokuStation">Aanwijzing 1 · sudoku</span></div>
+          <h3 data-i18n="sudokuTitle">Voer het sudokuantwoord in</h3>
+          <div class="open-panel hidden" id="sudoku-panel">
+            <form class="entry-row" id="sudoku-answer-form"><label class="sr-only" for="sudoku-answer" data-i18n="sudokuAnswerLabel">Antwoord van de sudoku</label><input class="text-input" id="sudoku-answer" autocomplete="off" data-i18n-placeholder="sudokuPlaceholder" placeholder="Vijf kleuren"><button class="primary-button" type="submit" data-i18n="checkButton">Controleer</button></form>
+            <p class="feedback" id="sudoku-feedback" aria-live="polite"></p>
+          </div>
+        </article>
+
+      </div>
+
+      <div id="other-clues" class="hidden">
+        <div class="section-heading">
+          <div><p class="section-kicker" data-i18n="nextKicker">Ga verder met de andere cluebladen</p><h2 data-i18n="nextTitle">De volgende puzzels</h2><p data-i18n="nextCopy">De demo-antwoorden komen uit de voorbeeldpuzzels op de vier A4-bladen.</p></div>
+          <span class="section-tag" data-i18n="demoOnly">Voorbeeldcodes</span>
+        </div>
+        <div class="puzzle-grid">
+          <article class="card puzzle-card hidden" data-progress="skittles">
+            <div class="card-topline"><span class="card-number">2</span><span class="status-text" data-i18n="skittlesStation">Blad 2 · Skittles</span></div>
+            <h3 data-i18n="skittlesTitle">Zet de kleuren op volgorde</h3><p data-i18n="skittlesCopy">Tel de Skittles en voer de kleurvolgorde in. Komma’s zijn niet nodig.</p>
+            <div class="open-panel hidden" id="skittles-panel"><form class="entry-row" id="skittles-form"><label class="sr-only" for="skittles-answer" data-i18n="skittlesAnswerLabel">Kleurvolgorde</label><input class="text-input" id="skittles-answer" autocomplete="off" data-i18n-placeholder="skittlesPlaceholder" placeholder="Bijvoorbeeld: groen, geel…"><button class="primary-button" type="submit" data-i18n="checkButton">Controleer</button></form><p class="feedback" id="skittles-feedback" aria-live="polite"></p></div>
+          </article>
+          <article class="card puzzle-card hidden" data-progress="memory">
+            <div class="card-topline"><span class="card-number">3</span><span class="status-text" data-i18n="memoryStation">Blad 3 · kleurgeheugen</span></div>
+            <h3 data-i18n="memoryTitle">Onthoud de kleuren</h3><p data-i18n="memoryCopy">Herhaal de reeks van zeven kleuren. Gebruik daarna de cijfermapping op blad 3.</p>
+            <div class="open-panel hidden" id="memory-panel">
+            <div class="game-panel">
+              <div class="game-panel-top"><strong data-i18n="memoryGame">Kleurgeheugenspel · 7 rondes</strong><div class="game-actions"><button class="secondary-button" type="button" id="show-sequence" data-i18n="showSequence">Start ronde 1</button><button class="secondary-button" type="button" id="repeat-sequence" data-i18n="watchAgain">Herhaal de reeks</button></div></div>
+              <p class="sequence-status" id="sequence-status" role="status" aria-live="polite" data-i18n="sequenceReady">Start ronde 1 om de eerste kleur te zien.</p>
+              <div class="sequence-buttons"><button type="button" class="color-button coral" data-colour="coral" disabled data-i18n="coral">Koraal</button><button type="button" class="color-button blue" data-colour="blue" disabled data-i18n="blue">Blauw</button><button type="button" class="color-button green" data-colour="green" disabled data-i18n="green">Groen</button><button type="button" class="color-button gold" data-colour="gold" disabled data-i18n="gold">Goud</button></div>
+            </div>
+            <form class="entry-row hidden" id="memory-answer-form"><label for="memory-answer" data-i18n="memoryAnswerLabel">Vul de zeven cijfers van jullie reeks in</label><input class="text-input" id="memory-answer" inputmode="numeric" autocomplete="off" data-i18n-placeholder="memoryPlaceholder" placeholder="Code van zeven cijfers"><button class="primary-button" type="submit" data-i18n="checkButton">Controleer</button></form>
+            <p class="feedback" id="memory-feedback" aria-live="polite"></p>
+            </div>
+          </article>
+          <article class="card puzzle-card hidden" data-progress="matching">
+            <div class="card-topline"><span class="card-number">4</span><span class="status-text" data-i18n="matchingStation">Blad 4 · plaatjes</span></div>
+            <h3 data-i18n="matchingTitle">Zoek de drie paren</h3><p data-i18n="matchingCopy">Draai telkens twee kaarten om. De gevonden plaatjes geven samen een code.</p>
+            <div class="open-panel hidden" id="match-panel">
+            <div class="game-panel">
+              <div class="game-panel-top"><strong data-i18n="matchingGame">Plaatjes-memory</strong><button class="secondary-button" type="button" id="reset-match" data-i18n="startOver">Opnieuw</button></div>
+              <p class="sequence-status" id="match-status" role="status" aria-live="polite" data-i18n="matchReady">Zoek de ster, bel en kerstboom.</p><div class="match-grid" id="match-grid" aria-label="Kaarten van het memoryspel"></div>
+              <p class="instructions" data-i18n="matchOrder">De volgorde op blad 4 is: ster = 3, bel = 7, boom = 5.</p>
+            </div>
+            <button type="button" class="secondary-button use-code" id="use-match-code" data-i18n="useCode">Gebruik de gevonden code</button>
+            <form class="entry-row" id="match-answer-form"><label class="sr-only" for="match-answer" data-i18n="matchAnswerLabel">Code van drie cijfers</label><input class="text-input" id="match-answer" inputmode="numeric" autocomplete="off" data-i18n-placeholder="threeDigits" placeholder="Code van drie cijfers"><button class="primary-button" type="submit" data-i18n="checkButton">Controleer</button></form>
+            <p class="feedback" id="match-feedback" aria-live="polite"></p>
+            </div>
+          </article>
+          <article class="card puzzle-card hidden" data-progress="edge">
+            <div class="card-topline"><span class="card-number">✦</span><span class="status-text" data-i18n="edgeStation">Laatste code</span></div>
+            <h3 data-i18n="edgeTitle">Leg de bladen naast elkaar</h3><p data-i18n="edgeCopy">De letters langs de bovenrand vormen samen een code. Lees ze van blad 1 tot en met blad 4.</p>
+            <form class="entry-row" id="edge-form"><label class="sr-only" for="edge-answer" data-i18n="edgeAnswerLabel">Code van de bovenranden</label><input class="text-input" id="edge-answer" autocomplete="off" data-i18n-placeholder="fourLetters" placeholder="4 letters"><button class="primary-button" type="submit" data-i18n="unlockButton">Ontgrendel</button></form>
+            <p class="feedback" id="edge-feedback" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="end-message" id="end-message" role="status" aria-live="polite">
+      <div class="final-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <span class="final-tree left" aria-hidden="true">🎄</span>
+      <span data-i18n="finishMessage">Fijne kerstdagen en heel veel liefs &lt;3</span>
+      <span class="final-tree right" aria-hidden="true">🎄</span>
+    </section>
+
+    <details class="paper-details host-only hidden" id="paper-details">
+      <summary data-i18n="paperSummary">Bekijk het ontwerp van de vier A4-cluebladen</summary>
+      <div class="paper-content">
+        <div class="paper-intro"><span data-i18n="paperIntro">Hostvoorbeeld: de toegangscodes staan op deze voorbeeldbladen. In de printweergave krijgt ieder clueblad een eigen A4-pagina.</span><button class="secondary-button paper-print-button" type="button" id="print-papers" data-i18n="printPapers">Print de vier cluebladen</button></div>
+        <div class="paper-grid">
+          <article class="a4-sheet">
+            <div class="paper-edge"><span data-i18n="sheetOne">Clueblad 1 · sudoku</span><span class="edge-letter">N</span></div>
+            <div class="paper-gate" data-paper-gate="sudokuGate">TOEGANGSCODE · 731</div>
+            <h3 data-i18n="paperOneTitle">De gekleurde vakjes</h3>
+            <p data-i18n="paperOneCopy">Los de sudoku op. Noteer daarna de kleuren van de vijf gemarkeerde vakjes van links naar rechts en van boven naar beneden. Voer de kleurnamen als code in.</p>
+            <div class="paper-sudoku" aria-label="Voorbeeld van een vier-bij-vier sudoku met vijf gekleurde lege vakjes"><span>1</span><span class="marked"></span><span>3</span><span>4</span><span>3</span><span>4</span><span>1</span><span class="marked"></span><span class="marked"></span><span>1</span><span>4</span><span>3</span><span>4</span><span>3</span><span class="marked"></span><span class="marked"></span></div>
+            <p data-i18n="paperOneNote">Markeringen in dit voorbeeld zijn goudkleurig. Het echte raster en de kleuren zijn nog aanpasbaar.</p>
+            <p data-i18n="paperSecretLabel">Geheime tekst, ontcijfer deze met de lettermapping op de andere bladen:</p>
+            <div class="cipher-text paper-secret-text">ALCA ELC SV AVFMQEBBZ</div>
+            <div class="paper-footer" data-i18n="paperFooter">Kerstschattenjacht · voorbeeldblad</div>
+          </article>
+          <article class="a4-sheet">
+            <div class="paper-edge"><span data-i18n="sheetTwo">Clueblad 2 · Skittles</span><span class="edge-letter">O</span></div>
+            <div class="paper-gate" data-paper-gate="skittlesGate">TOEGANGSCODE · 582</div>
+            <h3 data-i18n="paperTwoTitle">Tel en zet op volgorde</h3>
+            <p data-i18n="paperTwoCopy">Tel de Skittles en gebruik de aanwijzingen op dit blad om de kleuren in de juiste volgorde te zetten.</p>
+            <div class="paper-illustration" aria-label="Vijf gekleurde Skittles"><span class="skittle">GROEN</span><span class="skittle">GEEL</span><span class="skittle">ORANJE</span><span class="skittle">ROOD</span><span class="skittle">PAARS</span></div>
+            <div class="paper-key" data-i18n="mappingTwo">Lettercode, deel 1:<br>A:H · B:E · C:I · D:S · E:V · F:K · G:A · H:R · I:L</div>
+            <div class="paper-footer" data-i18n="paperFooter">Kerstschattenjacht · voorbeeldblad</div>
+          </article>
+          <article class="a4-sheet">
+            <div class="paper-edge"><span data-i18n="sheetThree">Clueblad 3 · kleurgeheugen</span><span class="edge-letter">E</span></div>
+            <div class="paper-gate" data-paper-gate="memoryGate">TOEGANGSCODE · 419</div>
+            <h3 data-i18n="paperThreeTitle">Kijk, onthoud, herhaal</h3>
+            <p data-i18n="paperThreeCopy">Speel alle zeven rondes op de website. Zet na de laatste ronde de zeven kleuren met de cijfermapping hieronder om naar een code.</p>
+            <div class="paper-memory-dots" aria-label="Koraal, blauw, groen en goud"><span></span><span></span><span></span><span></span></div>
+            <div class="paper-mapping"><span data-i18n="mapCoral">Koraal = 4</span><span data-i18n="mapBlue">Blauw = 2</span><span data-i18n="mapGreen">Groen = 8</span><span data-i18n="mapGold">Goud = 6</span></div>
+            <p data-i18n="paperThreeHint">Elke ronde heeft een nieuwe reeks: eerst 1 kleur, daarna 2, en zo verder tot 7. Na een fout mag je de huidige reeks opnieuw bekijken.</p>
+            <div class="paper-key" data-i18n="mappingThree">Lettercode, deel 2:<br>J:N · K:D · L:C · M:Z · N:Y · O:B · P:T · Q:O · R:F</div>
+            <div class="paper-footer" data-i18n="paperFooter">Kerstschattenjacht · voorbeeldblad</div>
+          </article>
+          <article class="a4-sheet">
+            <div class="paper-edge"><span data-i18n="sheetFour">Clueblad 4 · plaatjes</span><span class="edge-letter">L</span></div>
+            <div class="paper-gate" data-paper-gate="matchGate">TOEGANGSCODE · 263</div>
+            <h3 data-i18n="paperFourTitle">Zoek de bij elkaar horende plaatjes</h3>
+            <p data-i18n="paperFourCopy">Vind de drie paren op de website. Gebruik daarna de volgorde hieronder om de code te maken.</p>
+            <div class="paper-pairs"><span>★</span><span>🔔</span><span>🎄</span><span>🎄</span><span>★</span><span>🔔</span></div>
+            <p data-paper-match-order></p>
+            <div class="paper-footer" data-i18n="paperFooter">Kerstschattenjacht · voorbeeldblad</div>
+          </article>
+        </div>
+      </div>
+    </details>
+    <p class="footnote" data-i18n="footnote">Alle vragen, locaties, toegangscodes en puzzelantwoorden zijn demo-inhoud. Pas ze aan voordat je de echte speurtocht speelt.</p>
+  </main>
+  <footer><div class="footer-inner"><strong data-i18n="footerStrong">Samen op zoek naar de kerstschat.</strong> <span data-i18n="footerCopy">Een prototype voor familieleden van ongeveer 28–80 jaar; de voorbeeldinhoud is makkelijk te vervangen.</span></div></footer>
+
+  <script>
+    (() => {
+      const translations = {
+        nl: {
+          brand: "DE KERSTSCHATTENJACHT", demoBadge: "Prototype · demo", eyebrow: "Een klein mysterie, veel kerstgezelligheid", heroTitle: "Klaar om de kerstschat te vinden?", heroCopy: "Beantwoord samen vier persoonlijke vragen en maak van de antwoorden één startcode. Daarna brengt elke aanwijzing jullie een stap dichter bij de verrassing.", demoTitle: "Dit is een demo.", demoCopy: "De vragen, locaties en codes zijn voorbeeldkeuzes en kunnen later eenvoudig worden aangepast.",
+          progressTitle: "Voortgang van jullie team", progressCopy: "Startcode · eerste aanwijzing · geheime boodschap", warmupKicker: "Eerst samen oefenen", warmupTitle: "Vier persoonlijke vragen", warmupCopy: "Beantwoord de vragen in je hoofd of bespreek ze samen. Noteer van elk antwoord één cijfer en voer daarna alleen de complete code in.", noRush: "Geen haast", thinkAbout: "Denk samen na", question1Title: "Een fijne herinnering", question1: "Lorem ipsum dolor sit amet: welke kleine kersttraditie hoort bij jullie familie?", question2Title: "Een bekend gezicht", question2: "Lorem ipsum dolor sit amet: wie begint meestal als eerste aan het kerstdiner?", question3Title: "Iets lekkers", question3: "Lorem ipsum dolor sit amet: welk gerecht mag voor jullie niet ontbreken?", question4Title: "Een kerstwens", question4: "Lorem ipsum dolor sit amet: hoeveel wensen delen jullie met elkaar?", demoDigitOne: "Demo-cijfer: 4", demoDigitTwo: "Demo-cijfer: 8", demoDigitThree: "Demo-cijfer: 2", demoDigitFour: "Demo-cijfer: 6", startPlaceholder: "Bijvoorbeeld: 4826", threeDigits: "3 cijfers", fourLetters: "4 letters", skittlesPlaceholder: "Bijvoorbeeld: groen, geel…", sudokuPlaceholder: "Vijf kleuren", cipherPlaceholder: "Typ de ontcijferde boodschap", memoryPlaceholder: "Code van zeven cijfers", startCodeLabel: "Zet de vier cijfers achter elkaar en voer de startcode in", startButton: "Start de speurtocht", invalidCode: "Dat is nog niet de juiste code. Probeer het nog eens.", accepted: "Goed gedaan! De code klopt.", emptyCode: "Vul eerst een code in.", gateLabel: "Code bovenaan het clueblad", unlockButton: "Ontgrendel", gateWrong: "Die toegangscode klopt nog niet. Kijk bovenaan het clueblad.", gateAccepted: "Code juist — het antwoordvak is nu open.", stageTitle: "De eerste aanwijzing is gevonden", stageCopy: "Ga naar de plek hieronder. Bovenaan het eerste A4-blad staat een toegangscode; die opent het antwoordvak voor de sudoku.", firstLocationLabel: "Eerste locatie · demo", firstLocation: "Bij de kapstok in de hal", firstLocationCopy: "Zoek daar naar A4-blad 1 met de sudoku.", secondLocationLabel: "Tweede aanwijzing · alvast zichtbaar", secondLocation: "Bij de boekenkast in de woonkamer", secondLocationCopy: "De versleutelde tekst hieronder wijst ook naar deze plek.", sudokuStation: "Aanwijzing 1 · sudoku", sudokuTitle: "Ontgrendel de sudoku", sudokuCopy: "Voer de code in die bovenaan het eerste clueblad staat. Daarna verschijnt het antwoordvak.", sudokuUnlocked: "Het antwoordvak is open. Los de gekleurde vakjes op het papier op.", sudokuAnswerLabel: "Antwoord van de sudoku", checkButton: "Controleer", answerWrong: "Dat antwoord klopt nog niet. Kijk nog eens goed naar de aanwijzing.", answerAccepted: "Dat klopt! Antwoord geaccepteerd.", secretStation: "Geheime boodschap", secretTitle: "Ontcijfer de tekst", secretCopy: "Op cluebladen 2, 3 en 4 staan stukjes van de lettercode. Gebruik die om de tekst hieronder te ontcijferen.", fragmentTwo: "Blad 2:", fragmentThree: "Blad 3:", fragmentFour: "Blad 4:", cipherHint: "Let op: de mapping gaat van gewone letter naar codeletter. Zoek dus de codeletter terug.", cipherGateLabel: "Voer de toegangscode op het clueblad in", cipherAnswerLabel: "Ontcijferde boodschap", cipherWrong: "Nog niet helemaal. Controleer de lettermapping en probeer opnieuw.", cipherAccepted: "Boodschap ontcijferd! De volgende puzzels zijn nu beschikbaar.", nextKicker: "Ga verder met de andere cluebladen", nextTitle: "De volgende puzzels", nextCopy: "De demo-antwoorden komen uit de voorbeeldpuzzels op de vier A4-bladen.", demoOnly: "Voorbeeldcodes", skittlesStation: "Blad 2 · kegels", skittlesTitle: "Zet de kleuren op volgorde", skittlesCopy: "Tel de kegels en voer de kleurvolgorde in. Komma’s zijn niet nodig.", skittlesAnswerLabel: "Kleurvolgorde", memoryStation: "Blad 3 · kleurgeheugen", memoryTitle: "Onthoud de kleuren", memoryCopy: "Herhaal de reeks van zeven kleuren. Gebruik daarna de cijfermapping op blad 3.", memoryGame: "Kleurgeheugenspel", showSequence: "Toon de reeks", watchAgain: "Nog eens kijken", sequenceReady: "Druk op ‘Toon de reeks’ als jullie klaar zijn.", watching: "Kijk goed naar de kleuren…", yourTurn: "Jullie beurt: herhaal de zeven kleuren.", retrySequence: "Niet helemaal. Kies ‘Nog eens kijken’ en probeer opnieuw.", sequenceStep: "{n} van de 7 kleuren goed. Ga door!", sequenceWon: "Goed onthouden! De cijfercode is 4286482.", coral: "Koraal", blue: "Blauw", green: "Groen", gold: "Goud", useCode: "Gebruik de gevonden code", memoryAnswerLabel: "Code van zeven cijfers", matchingStation: "Blad 4 · plaatjes", matchingTitle: "Zoek de drie paren", matchingCopy: "Draai telkens twee kaarten om. De gevonden plaatjes geven samen een code.", matchingGame: "Plaatjes-memory", startOver: "Opnieuw", matchReady: "Zoek de ster, bel en kerstboom.", matchOrder: "De volgorde op blad 4 is: ster = 3, bel = 7, boom = 5.", matchWrong: "Deze plaatjes zijn niet hetzelfde. Probeer een ander paar.", matchFound: "{n} van de 3 paren gevonden. Goed zoeken!", matchWon: "Alle paren gevonden! De code is 375.", matchAnswerLabel: "Code van drie cijfers", edgeStation: "Laatste code", edgeTitle: "Leg de bladen naast elkaar", edgeCopy: "De letters langs de bovenrand vormen samen een code. Lees ze van blad 1 tot en met blad 4.", edgeAnswerLabel: "Code van de bovenranden", finishMessage: "Jullie hebben de demo-speurtocht opgelost! De echte kerstverrassing kan hier straks worden onthuld. 🎄",
+          paperSummary: "Bekijk het ontwerp van de vier A4-cluebladen", paperIntro: "Hostvoorbeeld: de toegangscodes staan op deze voorbeeldbladen. In de printweergave krijgt ieder clueblad een eigen A4-pagina.", printPapers: "Print de vier cluebladen", sheetOne: "Clueblad 1 · sudoku", sheetTwo: "Clueblad 2 · kegelpuzzel", sheetThree: "Clueblad 3 · kleurgeheugen", sheetFour: "Clueblad 4 · plaatjes", sheetGate731: "TOEGANGSCODE · 731", sheetGate582: "TOEGANGSCODE · 582", sheetGate419: "TOEGANGSCODE · 419", sheetGate263: "TOEGANGSCODE · 263", paperOneTitle: "De gekleurde vakjes", paperOneCopy: "Los de sudoku op. Noteer daarna de kleuren van de vijf gemarkeerde vakjes in leesvolgorde en voer het woord op de website in.", paperOneNote: "Markeringen in dit voorbeeld zijn goudkleurig. Het echte raster en de kleuren zijn nog aanpasbaar.", paperOneAnswer: "Demo-antwoord: HOLLY", paperTwoTitle: "Tel en zet op volgorde", paperTwoCopy: "Tel de kegels en gebruik de aanwijzingen op dit blad om de kleuren in de juiste volgorde te zetten.", paperTwoHint: "Voer de kleurreeks in op de website. Voor dit voorbeeld: groen, geel, oranje, rood, paars.", mappingTwo: "Lettercode, deel 1:<br>A:H · B:E · C:I · D:S · E:V · F:K · G:A · H:R · I:L", paperThreeTitle: "Kijk, onthoud, herhaal", paperThreeCopy: "Speel het kleurgeheugenspel op de website. Zet de zeven kleuren met deze mapping om naar een code van zeven cijfers.", mapCoral: "Koraal = 4", mapBlue: "Blauw = 2", mapGreen: "Groen = 8", mapGold: "Goud = 6", paperThreeHint: "Herhaal de reeks zo vaak als nodig. Werk samen en spreek de cijfers hardop uit.", mappingThree: "Lettercode, deel 2:<br>J:N · K:D · L:C · M:Z · N:Y · O:B · P:T · Q:O · R:F", paperFourTitle: "Zoek de bij elkaar horende plaatjes", paperFourCopy: "Vind de drie paren op de website. Gebruik daarna de volgorde hieronder om de code te maken.", paperFourHint: "Ster = 3 · bel = 7 · boom = 5", mappingFour: "Lettercode, deel 3:<br>S:M · T:Q · U:G · V:J · W:U · X:P · Y:X · Z:W", paperFooter: "Kerstschattenjacht · voorbeeldblad", footnote: "Alle vragen, locaties, toegangscodes en puzzelantwoorden zijn demo-inhoud. Pas ze aan voordat je de echte speurtocht speelt.", footerStrong: "Samen op zoek naar de kerstschat.", footerCopy: "Een prototype voor familieleden van ongeveer 28–80 jaar; de voorbeeldinhoud is makkelijk te vervangen."
+        },
+        fy: {
+          brand: "DE KERSTSKATTEJACHT", demoBadge: "Prototype · demo", eyebrow: "In lyts mystearje, in soad krystgesellichheid", heroTitle: "Klear om de krystskat te finen?", heroCopy: "Beäntwurdzje tegearre fjouwer persoanlike fragen en meitsje fan de antwurden ien startkoade. Dêrnei bringt elke oanwizing jimme in stap tichter by de ferrassing.", demoTitle: "Dit is in demo.", demoCopy: "De fragen, lokaasjes en koades binne foarbylden en kinne letter maklik oanpast wurde.",
+          progressTitle: "Foarútgong fan jimme team", progressCopy: "Startkoade · earste oanwizing · geheime boadskip", warmupKicker: "Earst tegearre oefenje", warmupTitle: "Fjouwer persoanlike fragen", warmupCopy: "Beäntwurdzje de fragen yn dyn holle of beprate se tegearre. Skriuw fan elk antwurd ien sifer op en fier dêrnei allinnich de folsleine koade yn.", noRush: "Nim de tiid", thinkAbout: "Tink tegearre nei", question1Title: "In moaie oantins", question1: "Lorem ipsum dolor sit amet: hokker lytse krysttradysje heart by jimme famylje?", question2Title: "In bekend gesicht", question2: "Lorem ipsum dolor sit amet: wa begjint meastal as earste oan it krystmiel?", question3Title: "Wat lekkers", question3: "Lorem ipsum dolor sit amet: hokker gerjocht mei foar jimme net ûntbrekke?", question4Title: "In krystwinsken", question4: "Lorem ipsum dolor sit amet: hoefolle winsken diele jimme mei-inoar?", demoDigitOne: "Demo-sifer: 4", demoDigitTwo: "Demo-sifer: 8", demoDigitThree: "Demo-sifer: 2", demoDigitFour: "Demo-sifer: 6", startPlaceholder: "Bygelyks: 4826", threeDigits: "3 sifers", fourLetters: "4 letters", skittlesPlaceholder: "Bygelyks: grien, giel…", sudokuPlaceholder: "Fiif kleuren", cipherPlaceholder: "Typ de ûntsifere boadskip", memoryPlaceholder: "Koade fan sân sifers", startCodeLabel: "Set de fjouwer sifers efterinoar en fier de startkoade yn", startButton: "Begjin de speurtocht", invalidCode: "Dat is noch net de goede koade. Besykje it nochris.", accepted: "Goed dien! De koade kloppet.", emptyCode: "Fier earst in koade yn.", gateLabel: "Koade boppe-oan it clueblêd", unlockButton: "Untskoattelje", gateWrong: "Dy tagongskoade kloppet noch net. Sjoch boppe-oan it clueblêd.", gateAccepted: "Koade goed — it antwurdfak is no iepen.", stageTitle: "De earste oanwizing is fûn", stageCopy: "Gean nei it plak hjirûnder. Boppe-oan it earste A4-blêd stiet in tagongskoade; dy iepenet it antwurdfak foar de sudoku.", firstLocationLabel: "Earste lokaasje · demo", firstLocation: "By de kapstok yn de gong", firstLocationCopy: "Sykje dêr nei A4-blêd 1 mei de sudoku.", secondLocationLabel: "Twadde oanwizing · no al sichtber", secondLocation: "By de boekekast yn de wenkeamer", secondLocationCopy: "De fersifere tekst hjirûnder wiist ek nei dit plak.", sudokuStation: "Oanwizing 1 · sudoku", sudokuTitle: "Untskoattelje de sudoku", sudokuCopy: "Fier de koade yn dy't boppe-oan it earste clueblêd stiet. Dêrnei ferskynt it antwurdfak.", sudokuUnlocked: "It antwurdfak is iepen. Los de kleurde fakjes op it papier op.", sudokuAnswerLabel: "Antwurd fan de sudoku", checkButton: "Kontrolearje", answerWrong: "Dat antwurd kloppet noch net. Sjoch nochris goed nei de oanwizing.", answerAccepted: "Dat kloppet! Antwurd goedkard.", secretStation: "Geheime boadskip", secretTitle: "Untsiferje de tekst", secretCopy: "Op clueblêden 2, 3 en 4 steane stikjes fan de letterkoade. Brûk dy om de tekst hjirûnder te ûntsiferjen.", fragmentTwo: "Blêd 2:", fragmentThree: "Blêd 3:", fragmentFour: "Blêd 4:", cipherHint: "Tink derom: de mapping giet fan gewoane letter nei koadeletter. Sykje dus de koadeletter werom.", cipherGateLabel: "Fier de tagongskoade op it clueblêd yn", cipherAnswerLabel: "Untsifere boadskip", cipherWrong: "Noch net hielendal. Kontrolearje de lettermapping en besykje it opnij.", cipherAccepted: "Boadskip ûntsifere! De folgjende puzels binne no beskikber.", nextKicker: "Gean fierder mei de oare clueblêden", nextTitle: "De folgjende puzels", nextCopy: "De demo-antwurden komme út de foarbyldpuzels op de fjouwer A4-blêden.", demoOnly: "Foarbyldkoades", skittlesStation: "Blêd 2 · kegels", skittlesTitle: "Set de kleuren op folchoarder", skittlesCopy: "Tel de kegels en fier de kleurfolchoarder yn. Komma’s binne net nedich.", skittlesAnswerLabel: "Kleurfolchoarder", memoryStation: "Blêd 3 · kleurûnthâld", memoryTitle: "Unthâld de kleuren", memoryCopy: "Werhelje de rige fan sân kleuren. Brûk dêrnei de sifermapping op blêd 3.", memoryGame: "Kleurûnthâldspul", showSequence: "Lit de rige sjen", watchAgain: "Nochris sjen", sequenceReady: "Druk op ‘Lit de rige sjen’ as jimme klear binne.", watching: "Sjoch goed nei de kleuren…", yourTurn: "Jimme beurt: werhelje de sân kleuren.", retrySequence: "Net hielendal. Kies ‘Nochris sjen’ en besykje it opnij.", sequenceStep: "{n} fan de 7 kleuren goed. Gean troch!", sequenceWon: "Goed ûnthâlden! De siferskoade is 4286482.", coral: "Koraal", blue: "Blau", green: "Grien", gold: "Goud", useCode: "Brûk de fûne koade", memoryAnswerLabel: "Koade fan sân sifers", matchingStation: "Blêd 4 · plaatsjes", matchingTitle: "Sykje de trije pearen", matchingCopy: "Draai eltse kear twa kaarten om. De fûne plaatsjes jouwe tegearre in koade.", matchingGame: "Plaatsjes-memory", startOver: "Opnij", matchReady: "Sykje de stjer, klok en krystbeam.", matchOrder: "De folchoarder op blêd 4 is: stjer = 3, klok = 7, beam = 5.", matchWrong: "Dizze plaatsjes binne net gelyk. Besykje in oar pear.", matchFound: "{n} fan de 3 pearen fûn. Sykje mar troch!", matchWon: "Alle pearen fûn! De koade is 375.", matchAnswerLabel: "Koade fan trije sifers", edgeStation: "Lêste koade", edgeTitle: "Lis de blêden neistinoar", edgeCopy: "De letters lâns de boppekant foarmje tegearre in koade. Lês se fan blêd 1 oant en mei blêd 4.", edgeAnswerLabel: "Koade fan de boppekanten", finishMessage: "Jimme hawwe de demo-speurtocht oplost! De echte krystferrassing kin hjir aanst ûntbleate wurde. 🎄",
+          paperSummary: "Besjoch it ûntwerp fan de fjouwer A4-clueblêden", paperIntro: "Foarbyld foar de gasthear: de tagongskoades steane op dizze foarbyldblêden. By it printsjen krijt elk clueblêd in eigen A4-side.", printPapers: "Print de fjouwer clueblêden", sheetOne: "Clueblêd 1 · sudoku", sheetTwo: "Clueblêd 2 · kegelpuzel", sheetThree: "Clueblêd 3 · kleurûnthâld", sheetFour: "Clueblêd 4 · plaatsjes", sheetGate731: "TAGONGSKOade · 731", sheetGate582: "TAGONGSKOade · 582", sheetGate419: "TAGONGSKOade · 419", sheetGate263: "TAGONGSKOade · 263", paperOneTitle: "De kleurde fakjes", paperOneCopy: "Los de sudoku op. Skriuw dêrnei de kleuren fan de fiif markearre fakjes yn lêsfolchoarder op en fier it wurd op de website yn.", paperOneNote: "De markearrings yn dit foarbyld binne goudkleurich. It echte raster en de kleuren kinne noch oanpast wurde.", paperOneAnswer: "Demo-antwurd: HOLLY", paperTwoTitle: "Tel en set op folchoarder", paperTwoCopy: "Tel de kegels en brûk de oanwizingen op dit blêd om de kleuren yn de goede folchoarder te setten.", paperTwoHint: "Fier de kleurereeks yn op de website. Foar dit foarbyld: grien, giel, oranje, read, pears.", mappingTwo: "Letterkoade, diel 1:<br>A:H · B:E · C:I · D:S · E:V · F:K · G:A · H:R · I:L", paperThreeTitle: "Sjoch, ûnthâld, werhelje", paperThreeCopy: "Spielje it kleurûnthâldspul op de website. Set de sân kleuren mei dizze mapping om nei in koade fan sân sifers.", mapCoral: "Koraal = 4", mapBlue: "Blau = 2", mapGreen: "Grien = 8", mapGold: "Goud = 6", paperThreeHint: "Werhelje de rige sa faak as nedich. Wurkje gear en sis de sifers lûdop.", mappingThree: "Letterkoade, diel 2:<br>J:N · K:D · L:C · M:Z · N:Y · O:B · P:T · Q:O · R:F", paperFourTitle: "Sykje de plaatsjes dy't byinoar hearre", paperFourCopy: "Fyn de trije pearen op de website. Brûk dêrnei de folchoarder hjirûnder om de koade te meitsjen.", paperFourHint: "Stjer = 3 · klok = 7 · beam = 5", mappingFour: "Letterkoade, diel 3:<br>S:M · T:Q · U:G · V:J · W:U · X:P · Y:X · Z:W", paperFooter: "Krystskattejacht · foarbyldblêd", footnote: "Alle fragen, lokaasjes, tagongskoades en antwurden binne demo-ynhâld. Pas se oan foardat jimme de echte speurtocht spylje.", footerStrong: "Tegearre op syk nei de krystskat.", footerCopy: "In prototype foar famyljeleden fan sa’n 28–80 jier; de foarbyldynhâld is maklik te ferfangen."
+        }
+      };
+
+      Object.assign(translations.nl, {
+        demoDigitOne: "Demo-cijfer: 4", demoDigitTwo: "Demo-cijfer: 8", demoDigitThree: "Demo-cijfer: 2", demoDigitFour: "Demo-cijfer: 6",
+        startPlaceholder: "Voer de startcode in", threeDigits: "3 cijfers", fourLetters: "4 letters", skittlesPlaceholder: "Bijvoorbeeld: groen, geel…",
+        sudokuPlaceholder: "Vijf kleuren", cipherPlaceholder: "Typ de ontcijferde boodschap", memoryPlaceholder: "Code van zeven cijfers",
+        vaultTitle: "Sterren verzamelen", vaultCopy: "Voer hier een gevonden code in. Toegangscodes openen een puzzel; elk goed antwoord verzamelt één ster.",
+        vaultInputLabel: "Voer een gevonden puzzelcode in", vaultPlaceholder: "Puzzelcode", codesSummary: "Demo-codeoverzicht aanpassen",
+        codesHelp: "Pas de demo-codes aan en sla ze op in deze browser. De zevencijfercode mag alleen de cijfers 4, 2, 8 en 6 bevatten.",
+        codeStart: "Startcode", codeSudokuGate: "Toegangscode sudoku", codeSudokuAnswer: "Sudoku-antwoord / ster",
+        codeSkittlesGate: "Toegangscode Skittles-puzzel", codeSkittlesAnswer: "Antwoord Skittles-puzzel / ster",
+        codeMemoryGate: "Toegangscode kleurgeheugen", codeMemoryAnswer: "Zevencijfercode / ster",
+        codeMatchGate: "Toegangscode plaatjesmemory", codeMatchAnswer: "Plaatjescode / ster", codeEdgeAnswer: "Randcode / laatste ster",
+        saveCodes: "Codes opslaan", resetCodes: "Herstel demo-codes", codesSaved: "Codes opgeslagen in deze browser.",
+        codesInvalid: "Controleer je invoer: de geheugenreeks heeft 7 cijfers (4, 2, 8, 6), de randcode 4 letters, en de antwoorden moeten verschillend zijn.",
+        storageError: "Opslaan is niet gelukt. Controleer de browserinstellingen en probeer opnieuw.",
+        vaultWrong: "Die code hoort niet bij een puzzel of ster.", vaultAlreadyOpen: "Deze ster is al verzameld.",
+        vaultUnlocked: "Goed gedaan!", vaultComplete: "Alle vijf sterren zijn verzameld!",
+        starCollectionLabel: "Verzamelde sterren", starSudoku: "Sudoku", starSkittles: "Skittles", starMemory: "Kleurgeheugen", starMatching: "Plaatjesmatching", starEdge: "Randcode", starPending: "nog te verzamelen", starCollected: "verzameld", starCollectedFeedback: "Een ster verdiend!",
+        locationsTitle: "Locatieaanwijzingen",
+        secondLocationLabel: "Locatie 2 · demo", secondLocationCopy: "Zoek daar naar A4-blad 2 met de Skittles-puzzel.",
+        thirdLocationLabel: "Locatie 3 · demo", thirdLocation: "Bij de receptenboeken in de keuken", thirdLocationCopy: "Zoek daar naar A4-blad 3 met het kleurgeheugenspel.",
+        fourthLocationLabel: "Locatie 4 · eindhint", fourthLocation: "Ontcijfer de geheime tekst op clueblad 1", fourthLocationCopy: "Gebruik de lettercode op cluebladen 2 en 3. De boodschap wijst naar de laatste locatie.",
+        newHint: "Nieuwe aanwijzing: kijk bij de receptenboeken in de keuken.",
+        enterAtVault: "Voer de code van het clueblad in bij het vaste codeveld om deze puzzel te openen.",
+        startPlaceholder: "Voer de startcode in",
+        paperSecretLabel: "Geheime tekst: ontcijfer deze met lettercode deel 1 en 2 op cluebladen 2 en 3. De boodschap wijst naar locatie 4.",
+        paperOneNote: "Elk leeg gemarkeerd vakje heeft een eigen kleur. Lees ze van links naar rechts en van boven naar beneden.",
+        finishMessage: "Fijne kerstdagen en heel veel liefs <3",
+        sequenceWon: "Alle zeven rondes goed! Bekijk de laatste reeks opnieuw of vul de code in.", matchWon: "Alle paren gevonden! De code is {code}.",
+        matchOrder: "De volgorde op blad 4 is: ster = {star}, bel = {bell}, boom = {tree}.",
+        stageCopy: "Ga naar de plek hieronder en zoek A4-blad 1. De code bovenaan dat blad opent de sudoku hier.",
+        memoryGame: "Kleurgeheugenspel · 7 rondes", memoryCopy: "Speel zeven rondes: eerst een reeks van 1 kleur, daarna nieuwe reeksen van 2 tot en met 7 kleuren. Na ronde 7 verschijnt het codeveld.",
+        showSequence: "Start ronde 1", watchAgain: "Bekijk deze reeks opnieuw", sequenceReady: "Start ronde 1 om de eerste kleur te zien.",
+        roundWatching: "Ronde {n} van 7: kijk goed naar de kleuren…", yourTurn: "Jullie beurt: herhaal de reeks van {n} kleuren.",
+        retrySequence: "Niet goed. Bekijk ronde {n} opnieuw en probeer het nog eens.",
+        sequenceStep: "{n} van de {total} kleuren goed. Ga door!", roundWon: "Ronde {n} goed! De volgende reeks komt eraan.",
+        memoryAnswerLabel: "Vul de zeven cijfers van jullie reeks in",
+        paperThreeCopy: "Speel alle zeven rondes op de website. Zet na de laatste ronde de zeven kleuren met de cijfermapping hieronder om naar een code.",
+        paperThreeHint: "Elke ronde heeft een nieuwe reeks: eerst 1 kleur, daarna 2, en zo verder tot 7. Na een fout mag je de huidige reeks opnieuw bekijken.",
+        mappingTwo: "Lettercode, deel 1 (gewone letter → codeletter):<br>B:E · D:S · E:V · I:L · J:C · K:A",
+        mappingThree: "Lettercode, deel 2 (gewone letter → codeletter):<br>M:Z · O:B · R:F · S:M · T:Q",
+        sudokuTitle: "Voer het sudokuantwoord in", sudokuPlaceholder: "Vijf kleuren",
+        paperOneCopy: "Los de sudoku op. Noteer daarna de kleuren van de vijf gemarkeerde vakjes van links naar rechts en van boven naar beneden. Voer de kleurnamen als code in.",
+        skittlesStation: "Blad 2 · Skittles", skittlesCopy: "Tel de Skittles en voer de kleurvolgorde in. Komma’s zijn niet nodig.",
+        codeSkittlesGate: "Toegangscode Skittles-puzzel", codeSkittlesAnswer: "Antwoord Skittles-puzzel / schatkist",
+        sheetTwo: "Clueblad 2 · Skittles", paperTwoCopy: "Tel de Skittles en gebruik de aanwijzingen op dit blad om de kleuren in de juiste volgorde te zetten. Een goed antwoord onthult locatie 3."
+      });
+      Object.assign(translations.fy, {
+        demoDigitOne: "Demo-sifer: 4", demoDigitTwo: "Demo-sifer: 8", demoDigitThree: "Demo-sifer: 2", demoDigitFour: "Demo-sifer: 6",
+        startPlaceholder: "Fier de startkoade yn", threeDigits: "3 sifers", fourLetters: "4 letters", skittlesPlaceholder: "Bygelyks: grien, giel…",
+        sudokuPlaceholder: "Fiif kleuren", cipherPlaceholder: "Typ de ûntsifere boadskip", memoryPlaceholder: "Koade fan sân sifers",
+        vaultTitle: "Stjerren sammelje", vaultCopy: "Fier hjir in fûne koade yn. Tagongskoades iepenje in puzel; elk goed antwurd sammelt ien stjer.",
+        vaultInputLabel: "Fier in fûne puzelkoade yn", vaultPlaceholder: "Puzelkoade", codesSummary: "Demo-koade-oersjoch oanpasse",
+        codesHelp: "Pas de demo-koades oan en bewarje se yn dizze browser. De koade fan sân sifers mei allinnich 4, 2, 8 en 6 befetsje.",
+        codeStart: "Startkoade", codeSudokuGate: "Tagongskoade sudoku", codeSudokuAnswer: "Sudoku-antwurd / stjer",
+        codeSkittlesGate: "Tagongskoade Skittles-puzel", codeSkittlesAnswer: "Antwurd Skittles-puzel / stjer",
+        codeMemoryGate: "Tagongskoade kleurûnthâld", codeMemoryAnswer: "Koade fan sân sifers / stjer",
+        codeMatchGate: "Tagongskoade plaatsjes-memory", codeMatchAnswer: "Plaatsjeskoade / stjer", codeEdgeAnswer: "Randkoade / lêste stjer",
+        saveCodes: "Koades bewarje", resetCodes: "Demo-koades weromsette", codesSaved: "Koades bewarre yn dizze browser.",
+        codesInvalid: "Kontrolearje dyn ynfier: de ûnthâldrige hat 7 sifers (4, 2, 8, 6), de randkoade 4 letters, en de antwurden moatte ferskillend wêze.",
+        storageError: "Bewarjen is net slagge. Kontrolearje de browserynstellingen en besykje it opnij.",
+        vaultWrong: "Dy koade heart net by in puzel of stjer.", vaultAlreadyOpen: "Dizze stjer is al sammele.",
+        vaultUnlocked: "Goed dien!", vaultComplete: "Alle fiif stjerren binne sammele!",
+        starCollectionLabel: "Sammele stjerren", starSudoku: "Sudoku", starSkittles: "Skittles", starMemory: "Kleurûnthâld", starMatching: "Plaatsjesmatching", starEdge: "Randkoade", starPending: "noch te sammeljen", starCollected: "sammele", starCollectedFeedback: "In stjer fertsjinne!",
+        locationsTitle: "Lokaasje-oanwizingen",
+        secondLocationLabel: "Lokaasje 2 · demo", secondLocationCopy: "Sykje dêr nei A4-blêd 2 mei de Skittles-puzel.",
+        thirdLocationLabel: "Lokaasje 3 · demo", thirdLocation: "By de resepteboeken yn de keuken", thirdLocationCopy: "Sykje dêr nei A4-blêd 3 mei it kleurûnthâldspul.",
+        fourthLocationLabel: "Lokaasje 4 · lêste oanwizing", fourthLocation: "Untsiferje de geheime tekst op clueblêd 1", fourthLocationCopy: "Brûk de letterkoade op clueblêden 2 en 3. It boadskip wiist nei de lêste lokaasje.",
+        newHint: "Nije oanwizing: sjoch by de boekekast yn de wenkeamer.",
+        enterAtVault: "Fier de koade fan it clueblêd yn by it fêste koadefjild om dizze puzel te iepenjen.",
+        startPlaceholder: "Fier de startkoade yn",
+        paperSecretLabel: "Geheime tekst: ûntsiferje dizze mei letterkoade diel 1 en 2 op clueblêden 2 en 3. It boadskip wiist nei lokaasje 4.",
+        paperOneNote: "Elk leech markearre fakje hat in eigen kleur. Lês se fan links nei rjochts en fan boppen nei ûnderen.",
+        finishMessage: "Noflike krystdagen en in soad leafs <3",
+        sequenceWon: "Alle sân rondes goed! Besjoch de lêste rige opnij of fier de koade yn.", matchWon: "Alle pearen fûn! De koade is {code}.",
+        matchOrder: "De folchoarder op blêd 4 is: stjer = {star}, klok = {bell}, beam = {tree}.",
+        stageCopy: "Gean nei it plak hjirûnder en sykje A4-blêd 1. De koade boppe-oan dat blêd iepenet de sudoku hjir.",
+        memoryGame: "Kleurûnthâldspul · 7 rondes", memoryCopy: "Spielje sân rondes: earst in rige fan 1 kleur, dêrnei nije rigen fan 2 oant en mei 7 kleuren. Nei ronde 7 ferskynt it koadefjild.",
+        showSequence: "Begjin ronde 1", watchAgain: "Besjoch dizze rige opnij", sequenceReady: "Begjin ronde 1 om de earste kleur te sjen.",
+        roundWatching: "Ronde {n} fan 7: sjoch goed nei de kleuren…", yourTurn: "Jimme beurt: werhelje de rige fan {n} kleuren.",
+        retrySequence: "Net goed. Besjoch ronde {n} opnij en besykje it nochris.",
+        sequenceStep: "{n} fan de {total} kleuren goed. Gean troch!", roundWon: "Ronde {n} goed! De folgjende rige komt deroan.",
+        sequenceWon: "Alle sân rondes goed! Brûk de sifermapping op blêd 3 en fier de koade yn.",
+        memoryAnswerLabel: "Fier de sân sifers fan jimme rige yn",
+        paperThreeCopy: "Spielje alle sân rondes op de website. Set nei de lêste ronde de sân kleuren mei de sifermapping hjirûnder om nei in koade.",
+        paperThreeHint: "Eltse ronde hat in nije rige: earst 1 kleur, dêrnei 2, en sa troch oant 7. Nei in flater meist de hjoeddeiske rige opnij besjen.",
+        mappingTwo: "Letterkoade, diel 1 (gewoane letter → koadeletter):<br>B:E · D:S · E:V · I:L · J:C · K:A",
+        mappingThree: "Letterkoade, diel 2 (gewoane letter → koadeletter):<br>M:Z · O:B · R:F · S:M · T:Q",
+        sudokuTitle: "Fier it sudoku-antwurd yn", sudokuPlaceholder: "Fiif kleuren",
+        paperOneCopy: "Los de sudoku op. Skriuw dêrnei de kleuren fan de fiif markearre fakjes fan links nei rjochts en fan boppen nei ûnderen op. Fier de kleurnammen as koade yn.",
+        skittlesStation: "Blêd 2 · Skittles", skittlesCopy: "Tel de Skittles en fier de kleurfolchoarder yn. Komma’s binne net nedich.",
+        codeSkittlesGate: "Tagongskoade Skittles-puzel", codeSkittlesAnswer: "Antwurd Skittles-puzel / stjer",
+        sheetTwo: "Clueblêd 2 · Skittles", paperTwoCopy: "Tel de Skittles en brûk de oanwizingen op dit blêd om de kleuren yn de goede folchoarder te setten. In goed antwurd lit lokaasje 3 sjen."
+      });
+
+      const defaultCodes = {
+        start: "4826", sudokuGate: "731", sudokuAnswer: "CORAL YELLOW GREEN BLUE PURPLE",
+        skittlesGate: "582", skittlesAnswer: "GREEN YELLOW ORANGE RED PURPLE",
+        memoryGate: "419", memoryAnswer: "4286482",
+        matchGate: "263", matchingAnswer: "375", edgeAnswer: "NOEL"
+      };
+      const storageKey = "christmas-hunt-codes-v2";
+      let codes = { ...defaultCodes };
+      let language = "nl";
+      const t = (key, vars = {}) => {
+        let value = translations[language][key] || translations.nl[key] || key;
+        for (const [name, replacement] of Object.entries(vars)) value = value.replace(`{${name}}`, replacement);
+        return value;
+      };
+      const starLabelKeys = { sudoku: "starSudoku", skittles: "starSkittles", memory: "starMemory", matching: "starMatching", edge: "starEdge" };
+      function updateStarLabels() {
+        document.querySelectorAll("[data-star]").forEach(star => {
+          const collected = star.classList.contains("collected");
+          star.setAttribute("aria-label", `${t(starLabelKeys[star.dataset.star])}: ${t(collected ? "starCollected" : "starPending")}`);
+        });
+      }
+      function setLanguage(next) {
+        language = next;
+        document.documentElement.lang = next === "nl" ? "nl" : "fy";
+        document.title = next === "nl" ? "De Kerstschattenjacht — demo" : "De Krystskattejacht — demo";
+        document.querySelectorAll("[data-i18n]").forEach(element => {
+          const value = t(element.dataset.i18n);
+          if (element.classList.contains("paper-key")) element.innerHTML = value;
+          else element.textContent = value;
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(element => element.placeholder = t(element.dataset.i18nPlaceholder));
+        document.querySelectorAll("[data-i18n-aria-label]").forEach(element => element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel)));
+        document.getElementById("language-toggle").textContent = next === "nl" ? "Frysk" : "Nederlands";
+        document.querySelector(".progress-track").setAttribute("aria-label", next === "nl" ? "Opgeloste stappen" : "Oploste stappen");
+        updateStarLabels();
+        renderCodePresentation();
+        updateProgress();
+      }
+      document.getElementById("language-toggle").addEventListener("click", () => setLanguage(language === "nl" ? "fy" : "nl"));
+
+      const solved = new Set();
+      const progressKeys = ["start", "sudoku", "skittles", "memory", "matching", "edge"];
+      const solvedClueKeys = ["sudoku", "skittles", "memory", "matching"];
+      function revealCard(card) {
+        if (!card || !card.classList.contains("hidden")) return;
+        card.classList.remove("hidden");
+        card.classList.add("just-unlocked");
+      }
+      function animateStar(source, target) {
+        if (!source) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          window.scrollTo({ top: 0, behavior: "auto" });
+          return;
+        }
+        const from = source.getBoundingClientRect();
+        const to = target.getBoundingClientRect();
+        const startX = from.left + window.scrollX + from.width / 2;
+        const startY = from.top + window.scrollY + from.height / 2;
+        const endX = to.left + window.scrollX + to.width / 2;
+        const endY = to.top + window.scrollY + to.height / 2;
+        const star = document.createElement("span");
+        star.className = "flying-star";
+        star.textContent = "★";
+        star.style.left = `${startX}px`;
+        star.style.top = `${startY}px`;
+        document.body.append(star);
+        const animation = star.animate([
+          { left: `${startX}px`, top: `${startY}px`, opacity: 1, transform: "translate(-50%, -50%) scale(.45) rotate(-35deg)" },
+          { left: `${startX + (endX - startX) * .35}px`, top: `${startY + (endY - startY) * .35}px`, opacity: 1, transform: "translate(-50%, -50%) scale(1.35) rotate(180deg)", offset: .48 },
+          { left: `${endX}px`, top: `${endY}px`, opacity: 1, transform: "translate(-50%, -50%) scale(1.5) rotate(540deg)", offset: .88 },
+          { left: `${endX}px`, top: `${endY}px`, opacity: 0, transform: "translate(-50%, -50%) scale(.6) rotate(720deg)" }
+        ], { duration: 1250, easing: "cubic-bezier(.18, .8, .25, 1)" });
+        animation.onfinish = () => star.remove();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function retirePuzzleCard(card, height) {
+        if (!card) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          card.classList.add("hidden");
+          return;
+        }
+        card.style.overflow = "hidden";
+        const animation = card.animate([
+          { height: `${height}px`, opacity: 1, paddingBlock: "18px" },
+          { height: "0px", opacity: 0, paddingBlock: "0px", borderWidth: "0px" }
+        ], { duration: 520, easing: "ease-in", fill: "forwards" });
+        animation.onfinish = () => {
+          card.classList.add("hidden");
+          animation.cancel();
+          card.style.removeProperty("overflow");
+        };
+      }
+      function updateProgress() {
+        const count = solved.size;
+        document.querySelector('[role="progressbar"]').setAttribute("aria-valuenow", String(count));
+        document.querySelector(".progress-fill").style.width = `${count / progressKeys.length * 100}%`;
+        document.querySelector(".progress-count").textContent = `${count} / ${progressKeys.length}`;
+        if (solvedClueKeys.every(key => solved.has(key))) {
+          document.getElementById("other-clues").classList.remove("hidden");
+          revealCard(document.querySelector('[data-progress="edge"]'));
+        }
+        if (["sudoku", "skittles", "memory", "matching", "edge"].every(key => solved.has(key))) {
+          const endMessage = document.getElementById("end-message");
+          const firstCompletion = !endMessage.classList.contains("visible");
+          endMessage.classList.add("visible");
+          document.getElementById("vault-feedback").textContent = t("vaultComplete");
+          document.getElementById("vault-feedback").className = "feedback success";
+          document.getElementById("vault-form").classList.add("hidden");
+          if (firstCompletion) {
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+            window.setTimeout(() => document.body.classList.add("game-finished"), reducedMotion ? 0 : 1350);
+          }
+        }
+      }
+      function complete(key, feedback, message = t("answerAccepted")) {
+        solved.add(key);
+        const card = document.querySelector(`[data-progress="${key}"]`);
+        const cardWasVisible = card && !card.classList.contains("hidden");
+        const star = document.querySelector(`[data-star="${key}"]`);
+        if (star) {
+          animateStar(cardWasVisible ? card : document.getElementById("vault-code"), star);
+          star.textContent = "★";
+          star.classList.add("collected");
+          updateStarLabels();
+        }
+        const status = card?.querySelector(".status-text");
+        card?.querySelectorAll("form").forEach(form => form.classList.add("hidden"));
+        card?.querySelectorAll(".use-code").forEach(button => button.classList.remove("visible"));
+        card?.querySelectorAll(".open-panel button").forEach(button => button.disabled = true);
+        if (status) {
+          status.textContent = language === "nl" ? "Opgelost" : "Oplost";
+          status.classList.add("done");
+        }
+        const successMessage = key === "start" ? message : `${message} ${t("starCollectedFeedback")}`;
+        feedback.textContent = successMessage;
+        feedback.className = "feedback success";
+        const persistentFeedback = document.getElementById("vault-feedback");
+        if (key !== "start" && persistentFeedback !== feedback) {
+          persistentFeedback.textContent = successMessage;
+          persistentFeedback.className = "feedback success";
+        }
+        if (cardWasVisible) retirePuzzleCard(card, card.getBoundingClientRect().height);
+        updateProgress();
+      }
+      function checkAnswer(form, codeKey, key, feedbackId, normalize = value => value.trim().toLocaleLowerCase().replace(/\s+/g, "")) {
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          const input = form.querySelector("input");
+          const feedback = document.getElementById(feedbackId);
+          const actual = normalize(input.value);
+          if (!actual) {
+            feedback.textContent = t("emptyCode");
+            feedback.className = "feedback error";
+          } else if (actual === normalize(codes[codeKey])) {
+            complete(key, feedback, t("answerAccepted"));
+            form.classList.add("hidden");
+          } else {
+            feedback.textContent = t("answerWrong");
+            feedback.className = "feedback error";
+          }
+        });
+      }
+
+      const digitsOnly = value => value.replace(/\D/g, "");
+      const colourAliases = {
+        coral: "coral", koraal: "coral",
+        yellow: "yellow", geel: "yellow", giel: "yellow",
+        green: "green", groen: "green", grien: "green",
+        blue: "blue", blauw: "blue", blau: "blue",
+        purple: "purple", paars: "purple", pears: "purple",
+        orange: "orange", oranje: "orange",
+        red: "red", rood: "red", read: "red"
+      };
+      const normalizeColourNames = value => value.toLocaleLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .split(/[^a-z]+/)
+        .filter(Boolean)
+        .map(colour => colourAliases[colour] || colour)
+        .join("");
+      const answerKeys = ["sudokuAnswer", "skittlesAnswer", "memoryAnswer", "matchingAnswer", "edgeAnswer"];
+      const normalizeVaultCode = value => value.toLocaleLowerCase().replace(/[^a-z0-9]/g, "");
+      function isValidCodes(values) {
+        const allCodes = ["start", "sudokuGate", "skittlesGate", "memoryGate", "matchGate", ...answerKeys];
+        return /^\d{4}$/.test(values.start)
+          && ["sudokuGate", "skittlesGate", "memoryGate", "matchGate"].every(key => /^\d{3}$/.test(values[key]))
+          && /^[a-z ]+$/i.test(values.sudokuAnswer)
+          && /^[a-z ]+$/i.test(values.skittlesAnswer)
+          && /^[4286]{7}$/.test(values.memoryAnswer)
+          && /^\d{3}$/.test(values.matchingAnswer)
+          && /^[a-z]{4}$/i.test(values.edgeAnswer)
+          && new Set(allCodes.map(key => normalizeVaultCode(values[key]))).size === allCodes.length;
+      }
+      function renderCodePresentation(syncSettings = false) {
+        if (syncSettings) {
+          document.querySelectorAll("[data-code-setting]").forEach(input => {
+            input.value = codes[input.dataset.codeSetting] || "";
+          });
+        }
+        document.querySelectorAll("[data-paper-gate]").forEach(element => {
+          const label = language === "nl" ? "TOEGANGSCODE" : "TAGONGSKOade";
+          element.textContent = `${label} · ${codes[element.dataset.paperGate]}`;
+        });
+        document.querySelectorAll(".edge-letter").forEach((element, index) => {
+          element.textContent = codes.edgeAnswer[index] || "";
+        });
+        const [star, bell, tree] = codes.matchingAnswer.split("");
+        const order = document.querySelector("[data-paper-match-order]");
+        if (order) order.textContent = t("matchOrder", { star, bell, tree });
+        const matchHint = document.querySelector('[data-i18n="matchOrder"]');
+        if (matchHint) matchHint.textContent = t("matchOrder", { star, bell, tree });
+        sequenceCode = codes.memoryAnswer;
+        roundSequences = createRoundSequences([...sequenceCode].map(digit => colourMap[digit]));
+        currentRound = 0;
+        sequence = roundSequences[currentRound];
+      }
+      function loadCodes() {
+        try {
+          const stored = JSON.parse(localStorage.getItem(storageKey) || "null");
+          if (stored && isValidCodes({ ...defaultCodes, ...stored })) {
+            const previousDefaultCodes = { ...defaultCodes, sudokuAnswer: "HOLLY" };
+            const wasPreviousDemoDefault = Object.keys(defaultCodes).every(key =>
+              typeof stored[key] === "string"
+              && normalizeVaultCode(stored[key]) === normalizeVaultCode(previousDefaultCodes[key])
+            );
+            codes = wasPreviousDemoDefault ? { ...defaultCodes } : { ...defaultCodes, ...stored };
+          }
+        } catch {
+          codes = { ...defaultCodes };
+        }
+      }
+      function saveCodes() {
+        const nextCodes = Object.fromEntries([...document.querySelectorAll("[data-code-setting]")].map(input => [input.dataset.codeSetting, input.value.trim()]));
+        const values = { ...defaultCodes, ...nextCodes };
+        const feedback = document.getElementById("settings-feedback");
+        if (!isValidCodes(values)) {
+          feedback.textContent = t("codesInvalid");
+          feedback.className = "settings-message feedback error";
+          return;
+        }
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(values));
+          codes = values;
+          feedback.textContent = t("codesSaved");
+          feedback.className = "settings-message feedback success";
+          renderCodePresentation(true);
+          window.setTimeout(() => window.location.reload(), 500);
+        } catch {
+          feedback.textContent = t("storageError");
+          feedback.className = "settings-message feedback error";
+        }
+      }
+      document.getElementById("save-codes").addEventListener("click", saveCodes);
+      document.getElementById("reset-codes").addEventListener("click", () => {
+        try {
+          localStorage.removeItem(storageKey);
+          codes = { ...defaultCodes };
+          renderCodePresentation(true);
+          document.getElementById("settings-feedback").textContent = t("codesSaved");
+          document.getElementById("settings-feedback").className = "settings-message feedback success";
+          window.setTimeout(() => window.location.reload(), 500);
+        } catch {
+          document.getElementById("settings-feedback").textContent = t("storageError");
+          document.getElementById("settings-feedback").className = "settings-message feedback error";
+        }
+      });
+
+      const openedGates = new Set();
+      document.getElementById("vault-form").addEventListener("submit", event => {
+        event.preventDefault();
+        const input = document.getElementById("vault-code");
+        const feedback = document.getElementById("vault-feedback");
+        const value = normalizeVaultCode(input.value);
+        if (!value) {
+          feedback.textContent = t("emptyCode");
+          feedback.className = "feedback error";
+          return;
+        }
+        const gateKey = ["sudokuGate", "skittlesGate", "memoryGate", "matchGate"]
+          .find(key => normalizeVaultCode(codes[key]) === value);
+        if (gateKey) {
+          const gatePanels = {
+            sudokuGate: "sudoku-panel",
+            skittlesGate: "skittles-panel",
+            memoryGate: "memory-panel",
+            matchGate: "match-panel"
+          };
+          const gateCards = {
+            sudokuGate: document.getElementById("sudoku-card"),
+            skittlesGate: document.querySelector('[data-progress="skittles"]'),
+            memoryGate: document.querySelector('[data-progress="memory"]'),
+            matchGate: document.querySelector('[data-progress="matching"]')
+          };
+          if (!openedGates.has(gateKey)) {
+            if (gateKey !== "sudokuGate") {
+              document.getElementById("other-clues").classList.remove("hidden");
+            }
+            const card = gateCards[gateKey];
+            revealCard(card);
+            const panel = document.getElementById(gatePanels[gateKey]);
+            panel.classList.remove("hidden");
+            panel.classList.add("just-unlocked");
+            openedGates.add(gateKey);
+            gateCards[gateKey].scrollIntoView({ behavior: "smooth", block: "center" });
+            const answerInput = panel.querySelector("input");
+            if (answerInput && !answerInput.closest("form").classList.contains("hidden")) {
+              answerInput.focus({ preventScroll: true });
+            }
+          }
+          const revealedLocation = {
+            sudokuGate: "second-location",
+            skittlesGate: "third-location",
+            memoryGate: "fourth-location"
+          }[gateKey];
+          if (revealedLocation) document.getElementById(revealedLocation).classList.remove("hidden");
+          feedback.textContent = t("gateAccepted");
+          feedback.className = "feedback success";
+          input.value = "";
+          return;
+        }
+        const key = answerKeys.find(answerKey => normalizeVaultCode(codes[answerKey]) === value);
+        if (!key) {
+          feedback.textContent = t("vaultWrong");
+          feedback.className = "feedback error";
+          return;
+        }
+        const puzzle = {
+          sudokuAnswer: "sudoku",
+          skittlesAnswer: "skittles",
+          memoryAnswer: "memory",
+          matchingAnswer: "matching",
+          edgeAnswer: "edge"
+        }[key];
+        if (solved.has(puzzle)) {
+          feedback.textContent = t("vaultAlreadyOpen");
+          feedback.className = "feedback success";
+          input.value = "";
+        } else {
+          complete(puzzle, feedback, t("vaultUnlocked"));
+          input.value = "";
+        }
+      });
+
+      document.getElementById("start-code-form").addEventListener("submit", event => {
+        event.preventDefault();
+        const input = document.getElementById("start-code");
+        const feedback = document.getElementById("start-feedback");
+        if (digitsOnly(input.value) === digitsOnly(codes.start)) {
+          complete("start", feedback, t("accepted"));
+          input.disabled = true;
+          event.currentTarget.querySelector("button").disabled = true;
+          document.getElementById("warmup-section").classList.add("hidden");
+          document.getElementById("vault-section").classList.remove("hidden");
+          document.getElementById("hunt-stage").classList.remove("hidden");
+          const vaultFeedback = document.getElementById("vault-feedback");
+          vaultFeedback.textContent = t("accepted");
+          vaultFeedback.className = "feedback success";
+          document.getElementById("vault-section").scrollIntoView({ behavior: "smooth", block: "start" });
+          document.getElementById("vault-code").focus({ preventScroll: true });
+        } else {
+          feedback.textContent = input.value.trim() ? t("invalidCode") : t("emptyCode");
+          feedback.className = "feedback error";
+        }
+      });
+
+      checkAnswer(document.getElementById("sudoku-answer-form"), "sudokuAnswer", "sudoku", "sudoku-feedback", normalizeColourNames);
+      checkAnswer(document.getElementById("skittles-form"), "skittlesAnswer", "skittles", "skittles-feedback", normalizeColourNames);
+      checkAnswer(document.getElementById("memory-answer-form"), "memoryAnswer", "memory", "memory-feedback", digitsOnly);
+      checkAnswer(document.getElementById("match-answer-form"), "matchingAnswer", "matching", "match-feedback", digitsOnly);
+      checkAnswer(document.getElementById("edge-form"), "edgeAnswer", "edge", "edge-feedback", value => value.toLocaleLowerCase().replace(/[^a-z]/g, ""));
+
+      const digitMap = { coral: "4", blue: "2", green: "8", gold: "6" };
+      const colourMap = Object.fromEntries(Object.entries(digitMap).map(([colour, digit]) => [digit, colour]));
+      let sequenceCode = "";
+      let sequence = [];
+      let roundSequences = [];
+      let currentRound = 0;
+      let audioContext;
+      function createRoundSequences(finalSequence) {
+        const colours = Object.keys(digitMap);
+        const rounds = [];
+        for (let length = 1; length < 7; length++) {
+          const round = Array.from({ length }, () => colours[Math.floor(Math.random() * colours.length)]);
+          const previous = rounds.at(-1);
+          if (previous && previous.every((colour, index) => round[index] === colour)) {
+            round[0] = colours[(colours.indexOf(round[0]) + 1) % colours.length];
+          }
+          if (length === 6 && round.every((colour, index) => finalSequence[index] === colour)) {
+            round[0] = colours[(colours.indexOf(round[0]) + 1) % colours.length];
+          }
+          rounds.push(round);
+        }
+        rounds.push(finalSequence);
+        return rounds;
+      }
+      function playTone(colour) {
+        const AudioContextType = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextType) return;
+        audioContext ||= new AudioContextType();
+        const oscillator = audioContext.createOscillator();
+        const volume = audioContext.createGain();
+        const now = audioContext.currentTime;
+        const frequencies = { coral: 262, blue: 330, green: 392, gold: 523 };
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequencies[colour];
+        volume.gain.setValueAtTime(.0001, now);
+        volume.gain.exponentialRampToValueAtTime(.15, now + .025);
+        volume.gain.exponentialRampToValueAtTime(.0001, now + .29);
+        oscillator.connect(volume);
+        volume.connect(audioContext.destination);
+        oscillator.start(now);
+        oscillator.stop(now + .3);
+      }
+      const sequenceStatus = document.getElementById("sequence-status");
+      const sequenceButtons = [...document.querySelectorAll(".color-button")];
+      const showSequenceButton = document.getElementById("show-sequence");
+      const repeatSequenceButton = document.getElementById("repeat-sequence");
+      const memoryAnswerForm = document.getElementById("memory-answer-form");
+      let sequencePlaying = false;
+      let sequenceInput = [];
+      const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
+      async function playSequence() {
+        if (sequencePlaying || solved.has("memory")) return;
+        const AudioContextType = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextType) audioContext ||= new AudioContextType();
+        sequencePlaying = true;
+        sequenceButtons.forEach(button => button.disabled = true);
+        showSequenceButton.disabled = true;
+        repeatSequenceButton.disabled = true;
+        showSequenceButton.classList.add("hidden");
+        repeatSequenceButton.classList.add("hidden");
+        sequenceStatus.textContent = t("roundWatching", { n: String(currentRound + 1) });
+        await wait(300);
+        for (const colour of sequence) {
+          const button = sequenceButtons.find(item => item.dataset.colour === colour);
+          playTone(colour);
+          button.classList.add("flash");
+          await wait(420);
+          button.classList.remove("flash");
+          await wait(180);
+        }
+        sequencePlaying = false;
+        if (solved.has("memory")) return;
+        repeatSequenceButton.classList.remove("hidden");
+        repeatSequenceButton.disabled = false;
+        if (memoryAnswerForm.classList.contains("hidden")) {
+          sequenceInput = [];
+          sequenceButtons.forEach(button => button.disabled = false);
+          sequenceStatus.textContent = t("yourTurn", { n: String(sequence.length) });
+        } else {
+          sequenceButtons.forEach(button => button.disabled = true);
+          sequenceStatus.textContent = t("sequenceWon");
+        }
+      }
+      showSequenceButton.addEventListener("click", playSequence);
+      repeatSequenceButton.addEventListener("click", playSequence);
+      sequenceButtons.forEach(button => button.addEventListener("click", () => {
+        if (sequencePlaying || solved.has("memory")) return;
+        playTone(button.dataset.colour);
+        const index = sequenceInput.length;
+        sequenceInput.push(button.dataset.colour);
+        if (sequenceInput[index] !== sequence[index]) {
+          sequenceInput = [];
+          sequenceStatus.textContent = t("retrySequence", { n: String(currentRound + 1) });
+          sequenceButtons.forEach(item => item.disabled = true);
+          return;
+        }
+        if (sequenceInput.length === sequence.length) {
+          sequenceButtons.forEach(item => item.disabled = true);
+          if (currentRound === roundSequences.length - 1) {
+            sequenceStatus.textContent = t("sequenceWon");
+            repeatSequenceButton.classList.remove("hidden");
+            repeatSequenceButton.disabled = false;
+            memoryAnswerForm.classList.remove("hidden");
+            document.getElementById("memory-answer").focus({ preventScroll: true });
+          } else {
+            sequenceStatus.textContent = t("roundWon", { n: String(currentRound + 1) });
+            currentRound += 1;
+            sequence = roundSequences[currentRound];
+            window.setTimeout(playSequence, 900);
+          }
+        } else sequenceStatus.textContent = t("sequenceStep", { n: String(sequenceInput.length), total: String(sequence.length) });
+      }));
+
+      const matchDeck = [
+        { picture: "★", name: "Ster", id: "star" }, { picture: "🔔", name: "Bel", id: "bell" }, { picture: "🎄", name: "Boom", id: "tree" },
+        { picture: "🎄", name: "Boom", id: "tree" }, { picture: "★", name: "Ster", id: "star" }, { picture: "🔔", name: "Bel", id: "bell" }
+      ];
+      const matchGrid = document.getElementById("match-grid");
+      const matchStatus = document.getElementById("match-status");
+      const useMatchCode = document.getElementById("use-match-code");
+      let matchOpen = [];
+      let matchedPairs = new Set();
+      let matchLocked = false;
+      let matchTimer;
+      let matchRound = 0;
+      function renderMatchCards() {
+        matchGrid.replaceChildren();
+        matchDeck.forEach((card, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "match-card";
+          button.dataset.index = String(index);
+          button.setAttribute("aria-label", `${language === "nl" ? "Kaart" : "Kaart"} ${index + 1}, ${language === "nl" ? "dicht" : "ticht"}`);
+          button.innerHTML = '<span class="sr-only">?</span>';
+          button.addEventListener("click", () => revealMatchCard(button, card));
+          matchGrid.append(button);
+        });
+      }
+      function revealMatchCard(button, card) {
+        if (matchLocked || button.disabled || button.classList.contains("revealed") || button.classList.contains("matched")) return;
+        button.classList.add("revealed");
+        button.setAttribute("aria-label", `${card.name}`);
+        button.textContent = card.picture;
+        matchOpen.push({ button, card });
+        if (matchOpen.length < 2) return;
+        matchRound++;
+        const [first, second] = matchOpen;
+        if (first.card.id === second.card.id) {
+          first.button.classList.add("matched");
+          second.button.classList.add("matched");
+          first.button.disabled = true;
+          second.button.disabled = true;
+          matchedPairs.add(first.card.id);
+          matchOpen = [];
+          matchStatus.textContent = matchedPairs.size === 3 ? t("matchWon", { code: codes.matchingAnswer }) : t("matchFound", { n: String(matchedPairs.size) });
+          if (matchedPairs.size === 3) useMatchCode.classList.add("visible");
+          return;
+        }
+        matchLocked = true;
+        matchStatus.textContent = t("matchWrong");
+        matchTimer = window.setTimeout(() => {
+          for (const item of matchOpen) {
+            item.button.classList.remove("revealed");
+            item.button.setAttribute("aria-label", `Kaart ${Number(item.button.dataset.index) + 1}, dicht`);
+            item.button.innerHTML = '<span class="sr-only">?</span>';
+          }
+          matchOpen = [];
+          matchLocked = false;
+          matchStatus.textContent = `${t("matchReady")} (${matchRound})`;
+        }, 800);
+      }
+      function resetMatchGame() {
+        window.clearTimeout(matchTimer);
+        matchOpen = [];
+        matchedPairs = new Set();
+        matchLocked = false;
+        matchRound = 0;
+        matchStatus.textContent = t("matchReady");
+        useMatchCode.classList.remove("visible");
+        renderMatchCards();
+      }
+      document.getElementById("reset-match").addEventListener("click", resetMatchGame);
+      useMatchCode.addEventListener("click", () => {
+        document.getElementById("match-answer").value = codes.matchingAnswer;
+        document.getElementById("match-answer").focus();
+      });
+      document.getElementById("print-papers").addEventListener("click", () => window.print());
+      renderMatchCards();
+      loadCodes();
+      renderCodePresentation(true);
+      if (new URLSearchParams(window.location.search).get("host") === "1") {
+        document.querySelectorAll(".host-only").forEach(element => element.classList.remove("hidden"));
+      }
+      setLanguage("nl");
+    })();
+  </script>
+</body>
+</html>

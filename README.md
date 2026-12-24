@@ -23,9 +23,11 @@ After the GitHub Pages deployment completes:
 
 The site is public. The admin view is a convenience, not access control; codes and answers in this static site are visible in the page source.
 
-The four personal warm-up questions are the first puzzle. Entering their combined code hides the questions, then reveals the shared code field and grouped location clues. Sheet 1's access code reveals location 2; the Skittles access code reveals location 3; and the memory-sheet access code reveals the final-location riddle. The secret message on sheet 1 decodes to location 4 using letter mappings on sheets 2 and 3.
+The four warm-up questions cover Christmas days, the word “Christmas” in Michael Bublé's Spotify recording, the household's total Christmas trees, and the sum of birth years. Put all digits from each answer together in question order, then enter the full code. A correct code hides the questions and reveals the shared code field and grouped location clues. Location clues tell players to look for an envelope containing each clue sheet. Sheet 1's access code reveals location 2; the Skittles access code reveals location 3; and the memory-sheet access code reveals the final-location riddle. The secret message on sheet 1 decodes to location 4 using letter mappings on sheets 2 and 3.
 
-Each correct puzzle answer collects one star; the solved puzzle card collapses as its star travels upward while the page scrolls to the collection. The memory game now plays seven rounds of increasing length with a distinct tone for each colour; the seven-digit answer field appears after round 7, and the final sequence can be replayed while that field remains open. After all five stars are collected, the game UI gives way to a large Christmas greeting.
+The host start-code default is still `4826`; change it under “Codes aanpassen” to match all digits from the four answers before playing. The code can contain up to 32 digits.
+
+Each correct puzzle answer collects one star; the solved puzzle card collapses as its star travels upward while the page scrolls to the collection. The colour-memory game plays seven rounds of increasing length with a distinct tone for each colour; the seven-digit answer field appears after round 7, and the final sequence can be replayed while that field remains open. Complete the picture-matching game on printed clue sheet 4; its access code reveals only the website answer field. After all five stars are collected, the game UI gives way to a large Christmas greeting.
 
 The host page and printable A4 sheets are available with `?host=1`. A Dutch Word document with all four clue sheets is included as [clue-sheets.docx](clue-sheets.docx).
 

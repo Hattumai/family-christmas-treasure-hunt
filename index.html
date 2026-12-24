@@ -172,14 +172,6 @@
     .color-button.blue { background: #a6c4e3; }
     .color-button.green { background: #a8d1b3; }
     .color-button.gold { background: #f1d27b; }
-    .match-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
-    .match-card { min-height: 67px; border: 1px solid #d6cfbf; border-radius: 11px; background: #e9e4d7; color: var(--pine); font-size: 1.8rem; font-weight: 800; }
-    .match-card:hover:not(:disabled) { transform: translateY(-2px); background: #dfd7c6; }
-    .match-card.revealed, .match-card.matched { background: white; }
-    .match-card.matched { border-color: #83b395; box-shadow: inset 0 0 0 2px #cce5d2; }
-    .match-card:disabled { cursor: default; }
-    .use-code { display: none; margin: 3px 0 12px; }
-    .use-code.visible { display: inline-flex; }
     .end-message { position: relative; display: none; width: min(880px, 100%); min-height: min(64vh, 570px); overflow: hidden; place-items: center; margin: 30px auto; padding: clamp(32px, 8vw, 82px); border: 2px solid #d9b85f; border-radius: 30px; background: radial-gradient(ellipse at 50% 0%, rgb(255 222 130 / 20%), transparent 42%), linear-gradient(145deg, #1d503f, #102d25 72%); box-shadow: 0 22px 70px rgb(24 61 50 / 25%), inset 0 0 0 8px rgb(255 255 255 / 5%); color: #fff8df; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.1rem, 7vw, 5rem); font-weight: 700; line-height: 1.12; text-align: center; text-wrap: balance; }
     .end-message.visible { display: grid; }
     .final-lights { position: absolute; top: 22px; left: 50%; display: flex; gap: clamp(15px, 5vw, 44px); transform: translateX(-50%); }
@@ -282,7 +274,6 @@
       .sudoku-cell { width: 42px; height: 40px; }
       .sequence-buttons { gap: 6px; }
       .color-button { min-height: 53px; font-size: .72rem; }
-      .match-card { min-height: 60px; }
       .paper-content { padding-inline: 12px; }
       .a4-sheet { min-height: 540px; padding-inline: 20px; }
       .paper-edge { margin-inline: -20px; }
@@ -362,7 +353,7 @@
       <div class="settings-content">
         <p data-i18n="codesHelp">Pas de demo-codes aan en sla ze op in deze browser. De cijfers die uit het kleurenspel komen zijn beperkt tot 4, 2, 8 en 6.</p>
         <div class="settings-grid">
-          <div class="setting-row"><label for="setting-start" data-i18n="codeStart">Startcode</label><input id="setting-start" data-code-setting="start"></div>
+          <div class="setting-row"><label for="setting-start" data-i18n="codeStart">Startcode</label><input id="setting-start" data-code-setting="start" inputmode="numeric" maxlength="32"></div>
           <div class="setting-row"><label for="setting-sudoku-gate" data-i18n="codeSudokuGate">Toegangscode sudoku</label><input id="setting-sudoku-gate" data-code-setting="sudokuGate"></div>
           <div class="setting-row"><label for="setting-sudoku-answer" data-i18n="codeSudokuAnswer">Sudoku-antwoord / ster</label><input id="setting-sudoku-answer" data-code-setting="sudokuAnswer"></div>
           <div class="setting-row"><label for="setting-skittles-gate" data-i18n="codeSkittlesGate">Toegangscode Skittles-puzzel</label><input id="setting-skittles-gate" data-code-setting="skittlesGate"></div>
@@ -397,14 +388,14 @@
         <span class="section-tag" data-i18n="noRush">Geen haast</span>
       </div>
       <div class="warmup-grid">
-        <article class="card warmup-card"><div class="card-topline"><span class="card-number">1</span><span class="status-text" data-i18n="thinkAbout">Denk samen na</span></div><h3 data-i18n="question1Title">Een fijne herinnering</h3><p data-i18n="question1">Lorem ipsum dolor sit amet: welke kleine kersttraditie hoort bij jullie familie?</p></article>
-        <article class="card warmup-card"><div class="card-topline"><span class="card-number">2</span><span class="status-text" data-i18n="thinkAbout">Denk samen na</span></div><h3 data-i18n="question2Title">Een bekend gezicht</h3><p data-i18n="question2">Lorem ipsum dolor sit amet: wie begint meestal als eerste aan het kerstdiner?</p></article>
-        <article class="card warmup-card"><div class="card-topline"><span class="card-number">3</span><span class="status-text" data-i18n="thinkAbout">Denk samen na</span></div><h3 data-i18n="question3Title">Iets lekkers</h3><p data-i18n="question3">Lorem ipsum dolor sit amet: welk gerecht mag voor jullie niet ontbreken?</p></article>
-        <article class="card warmup-card"><div class="card-topline"><span class="card-number">4</span><span class="status-text" data-i18n="thinkAbout">Denk samen na</span></div><h3 data-i18n="question4Title">Een kerstwens</h3><p data-i18n="question4">Lorem ipsum dolor sit amet: hoeveel wensen delen jullie met elkaar?</p></article>
+        <article class="card warmup-card"><div class="card-topline"><span class="card-number">1</span><span class="status-text" data-i18n="thinkAbout">Denk samen na</span></div><h3 data-i18n="question1Title">Kerstdagen</h3><p data-i18n="question1">Hoeveel kerstdagen zijn er?</p></article>
+        <article class="card warmup-card"><div class="card-topline"><span class="card-number">2</span><span class="status-text" data-i18n="thinkAbout">Denk samen na</span></div><h3 data-i18n="question2Title">Een kerstliedje</h3><p data-i18n="question2">Hoe vaak komt het woord “Christmas” voor in het liedje “It’s Beginning to Look a Lot Like Christmas” van Michael Bublé op Spotify?</p></article>
+        <article class="card warmup-card"><div class="card-topline"><span class="card-number">3</span><span class="status-text" data-i18n="thinkAbout">Denk samen na</span></div><h3 data-i18n="question3Title">Kerstbomen bij het gezin</h3><p data-i18n="question3">Hoeveel kerstbomen staan er bij elkaar opgeteld in alle huishoudens van het gezin?</p></article>
+        <article class="card warmup-card"><div class="card-topline"><span class="card-number">4</span><span class="status-text" data-i18n="thinkAbout">Denk samen na</span></div><h3 data-i18n="question4Title">Geboortejaren</h3><p data-i18n="question4">Wat is de som van alle geboortejaren?</p></article>
       </div>
       <form class="code-form" id="start-code-form">
-        <label for="start-code" data-i18n="startCodeLabel">Zet de vier cijfers achter elkaar en voer de startcode in</label>
-        <div class="answer-form"><input id="start-code" inputmode="numeric" autocomplete="off" data-i18n-placeholder="startPlaceholder" placeholder="Voer de code in" aria-describedby="start-feedback"><button class="primary-button" type="submit" data-i18n="startButton">Start de speurtocht</button></div>
+        <label for="start-code" data-i18n="startCodeLabel">Zet alle cijfers uit de vier antwoorden achter elkaar en voer de volledige startcode in</label>
+        <div class="answer-form"><input id="start-code" inputmode="numeric" maxlength="32" autocomplete="off" data-i18n-placeholder="startPlaceholder" placeholder="Voer de code in" aria-describedby="start-feedback"><button class="primary-button" type="submit" data-i18n="startButton">Start de speurtocht</button></div>
         <p class="feedback" id="start-feedback" aria-live="polite"></p>
       </form>
     </section>
@@ -412,9 +403,9 @@
     <section id="hunt-stage" class="hidden" aria-labelledby="locations-title">
       <section class="location-group card" aria-labelledby="locations-title">
         <h3 class="location-group-title" id="locations-title" data-i18n="locationsTitle">Locatieaanwijzingen</h3>
-        <div class="location-clue" id="first-location"><p class="location-label" data-i18n="firstLocationLabel">Eerste verstopplek</p><h4 data-i18n="firstLocation" data-location-display="location1">Bij de kapstok in de hal</h4><p data-i18n="firstLocationCopy">Zoek daar naar A4-blad 1 met de sudoku.</p></div>
-        <div class="location-clue hidden" id="second-location"><p class="location-label" data-i18n="secondLocationLabel">Tweede verstopplek</p><h4 data-i18n="secondLocation" data-location-display="location2">Bij de boekenkast in de woonkamer</h4><p data-i18n="secondLocationCopy">Zoek daar naar A4-blad 2 met de Skittles-puzzel.</p></div>
-        <div class="location-clue hidden" id="third-location"><p class="location-label" data-i18n="thirdLocationLabel">Derde verstopplek</p><h4 data-i18n="thirdLocation" data-location-display="location3">Bij de receptenboeken in de keuken</h4><p data-i18n="thirdLocationCopy">Zoek daar naar A4-blad 3 met het kleurgeheugenspel.</p></div>
+        <div class="location-clue" id="first-location"><p class="location-label" data-i18n="firstLocationLabel">Eerste verstopplek</p><h4 data-i18n="firstLocation" data-location-display="location1">Bij de kapstok in de hal</h4><p data-i18n="firstLocationCopy">Zoek daar naar de envelop met clueblad 1.</p></div>
+        <div class="location-clue hidden" id="second-location"><p class="location-label" data-i18n="secondLocationLabel">Tweede verstopplek</p><h4 data-i18n="secondLocation" data-location-display="location2">Bij de boekenkast in de woonkamer</h4><p data-i18n="secondLocationCopy">Zoek daar naar de envelop met clueblad 2.</p></div>
+        <div class="location-clue hidden" id="third-location"><p class="location-label" data-i18n="thirdLocationLabel">Derde verstopplek</p><h4 data-i18n="thirdLocation" data-location-display="location3">Bij de receptenboeken in de keuken</h4><p data-i18n="thirdLocationCopy">Zoek daar naar de envelop met clueblad 3.</p></div>
         <div class="location-clue hidden" id="fourth-location"><p class="location-label" data-i18n="fourthLocationLabel">Locatie 4 · eindhint</p><h4 data-i18n="fourthLocation">Ontcijfer de geheime tekst op clueblad 1</h4><p data-i18n="fourthLocationCopy">Gebruik de lettercode op cluebladen 2 en 3. De boodschap wijst naar de laatste locatie.</p></div>
       </section>
 
@@ -455,15 +446,9 @@
           </article>
           <article class="card puzzle-card hidden" data-progress="matching">
             <div class="card-topline"><span class="card-number">4</span><span class="status-text" data-i18n="matchingStation">Blad 4 · plaatjes</span></div>
-            <h3 data-i18n="matchingTitle">Zoek de drie paren</h3><p data-i18n="matchingCopy">Draai telkens twee kaarten om. De gevonden plaatjes geven samen een code.</p>
+            <h3 data-i18n="matchingTitle">Voer de code van de plaatjespuzzel in</h3><p data-i18n="matchingCopy">Los de plaatjespuzzel op clueblad 4 op en voer de gevonden code hieronder in.</p>
             <div class="open-panel hidden" id="match-panel">
-            <div class="game-panel">
-              <div class="game-panel-top"><strong data-i18n="matchingGame">Plaatjes-memory</strong><button class="secondary-button" type="button" id="reset-match" data-i18n="startOver">Opnieuw</button></div>
-              <p class="sequence-status" id="match-status" role="status" aria-live="polite" data-i18n="matchReady">Zoek de ster, bel en kerstboom.</p><div class="match-grid" id="match-grid" aria-label="Kaarten van het memoryspel"></div>
-              <p class="instructions" data-i18n="matchOrder">De volgorde op blad 4 is: ster = 3, bel = 7, boom = 5.</p>
-            </div>
-            <button type="button" class="secondary-button use-code" id="use-match-code" data-i18n="useCode">Gebruik de gevonden code</button>
-            <form class="entry-row" id="match-answer-form"><label class="sr-only" for="match-answer" data-i18n="matchAnswerLabel">Code van drie cijfers</label><input class="text-input" id="match-answer" inputmode="numeric" autocomplete="off" data-i18n-placeholder="threeDigits" placeholder="Code van drie cijfers"><button class="primary-button" type="submit" data-i18n="checkButton">Controleer</button></form>
+            <form class="entry-row" id="match-answer-form"><label class="sr-only" for="match-answer" data-i18n="matchAnswerLabel">Code van de plaatjespuzzel</label><input class="text-input" id="match-answer" inputmode="numeric" autocomplete="off" data-i18n-placeholder="threeDigits" placeholder="Code van drie cijfers"><button class="primary-button" type="submit" data-i18n="checkButton">Controleer</button></form>
             <p class="feedback" id="match-feedback" aria-live="polite"></p>
             </div>
           </article>
@@ -578,7 +563,7 @@
         finishMessage: "Fijne kerstdagen en heel veel liefs <3",
         sequenceWon: "Alle zeven rondes goed! Bekijk de laatste reeks opnieuw of vul de code in.", matchWon: "Alle paren gevonden! De code is {code}.",
         matchOrder: "De volgorde op blad 4 is: ster = {star}, bel = {bell}, boom = {tree}.",
-        stageCopy: "Ga naar de plek hieronder en zoek A4-blad 1. De code bovenaan dat blad opent de sudoku hier.",
+        stageCopy: "Ga naar de plek hieronder en zoek de envelop met clueblad 1. De code bovenaan het blad opent de sudoku op de website.",
         memoryGame: "Kleurgeheugenspel · 7 rondes", memoryCopy: "Speel zeven rondes: eerst een reeks van 1 kleur, daarna nieuwe reeksen van 2 tot en met 7 kleuren. Na ronde 7 verschijnt het codeveld.",
         showSequence: "Start ronde 1", watchAgain: "Bekijk deze reeks opnieuw", sequenceReady: "Start ronde 1 om de eerste kleur te zien.",
         roundWatching: "Ronde {n} van 7: kijk goed naar de kleuren…", yourTurn: "Jullie beurt: herhaal de reeks van {n} kleuren.",
@@ -593,9 +578,29 @@
         paperOneCopy: "Los de sudoku op. Noteer daarna de kleuren van de vijf gemarkeerde vakjes van links naar rechts en van boven naar beneden. Voer de kleurnamen als code in.",
         skittlesStation: "Blad 2 · Skittles", skittlesCopy: "Tel de Skittles en voer de kleurvolgorde in. Komma’s zijn niet nodig.",
         codeSkittlesGate: "Toegangscode Skittles-puzzel", codeSkittlesAnswer: "Antwoord Skittles-puzzel / schatkist",
-        sheetTwo: "Clueblad 2 · Skittles", paperTwoCopy: "Tel de Skittles en gebruik de aanwijzingen op dit blad om de kleuren in de juiste volgorde te zetten. Een goed antwoord onthult locatie 3."
+        sheetTwo: "Clueblad 2 · Skittles", paperTwoCopy: "Tel de Skittles en gebruik de aanwijzingen op dit blad om de kleuren in de juiste volgorde te zetten. Een goed antwoord onthult locatie 3.",
+        warmupCopy: "Beantwoord de vier vragen samen. Zet alle cijfers van de antwoorden in dezelfde volgorde achter elkaar en voer de volledige startcode in.",
+        question1Title: "Kerstdagen", question1: "Hoeveel kerstdagen zijn er?",
+        question2Title: "Een kerstliedje", question2: "Hoe vaak komt het woord “Christmas” voor in het liedje “It’s Beginning to Look a Lot Like Christmas” van Michael Bublé op Spotify?",
+        question3Title: "Kerstbomen bij het gezin", question3: "Hoeveel kerstbomen staan er bij elkaar opgeteld in alle huishoudens van het gezin?",
+        question4Title: "Geboortejaren", question4: "Wat is de som van alle geboortejaren?",
+        startCodeLabel: "Zet alle cijfers uit de vier antwoorden achter elkaar en voer de volledige startcode in.",
+        matchingStation: "Blad 4 · plaatjespuzzel", matchingTitle: "Voer de code van de plaatjespuzzel in",
+        matchingCopy: "Los de plaatjespuzzel op clueblad 4 op en voer de gevonden code hieronder in.",
+        matchAnswerLabel: "Code van de plaatjespuzzel", starMatching: "Plaatjespuzzel",
+        codeMatchGate: "Toegangscode plaatjespuzzel", codeMatchAnswer: "Antwoord plaatjespuzzel / ster"
       });
       Object.assign(translations.fy, {
+        warmupCopy: "Beäntwurdzje de fjouwer fragen tegearre. Set alle sifers fan de antwurden yn deselde folchoarder efterinoar en fier de folsleine startkoade yn.",
+        question1Title: "Krystdagen", question1: "Hoefolle krystdagen binne der?",
+        question2Title: "In krystliet", question2: "Hoe faak komt it wurd “Christmas” foar yn it liet “It’s Beginning to Look a Lot Like Christmas” fan Michael Bublé op Spotify?",
+        question3Title: "Krystbeammen by it gesin", question3: "Hoefolle krystbeammen steane der yn totaal yn alle húshâldingen fan it gesin?",
+        question4Title: "Bertejieren", question4: "Wat is de som fan alle bertejieren?",
+        startCodeLabel: "Set alle sifers út de fjouwer antwurden efterinoar en fier de folsleine startkoade yn.",
+        matchingStation: "Blêd 4 · plaatsjespuzel", matchingTitle: "Fier de koade fan de plaatsjespuzel yn",
+        matchingCopy: "Los de plaatsjespuzel op clueblêd 4 op en fier de fûne koade hjirûnder yn.",
+        matchAnswerLabel: "Koade fan de plaatsjespuzel", starMatching: "Plaatsjespuzel",
+        codeMatchGate: "Tagongskoade plaatsjespuzel", codeMatchAnswer: "Antwurd plaatsjespuzel / stjer",
         demoDigitOne: "Demo-sifer: 4", demoDigitTwo: "Demo-sifer: 8", demoDigitThree: "Demo-sifer: 2", demoDigitFour: "Demo-sifer: 6",
         startPlaceholder: "Fier de startkoade yn", threeDigits: "3 sifers", fourLetters: "4 letters", skittlesPlaceholder: "Bygelyks: grien, giel…",
         sudokuPlaceholder: "Fiif kleuren", cipherPlaceholder: "Typ de ûntsifere boadskip", memoryPlaceholder: "Koade fan sân sifers",
@@ -605,13 +610,13 @@
         codeStart: "Startkoade", codeSudokuGate: "Tagongskoade sudoku", codeSudokuAnswer: "Sudoku-antwurd / stjer",
         codeSkittlesGate: "Tagongskoade Skittles-puzel", codeSkittlesAnswer: "Antwurd Skittles-puzel / stjer",
         codeMemoryGate: "Tagongskoade kleurûnthâld", codeMemoryAnswer: "Koade fan sân sifers / stjer",
-        codeMatchGate: "Tagongskoade plaatsjes-memory", codeMatchAnswer: "Plaatsjeskoade / stjer", codeEdgeAnswer: "Randkoade / lêste stjer",
+        codeMatchGate: "Tagongskoade plaatsjespuzel", codeMatchAnswer: "Antwurd plaatsjespuzel / stjer", codeEdgeAnswer: "Randkoade / lêste stjer",
         saveCodes: "Koades bewarje", resetCodes: "Demo-koades weromsette", codesSaved: "Koades bewarre yn dizze browser.",
         codesInvalid: "Kontrolearje dyn ynfier: de ûnthâldrige hat 7 sifers (4, 2, 8, 6), de randkoade 4 letters, en de antwurden moatte ferskillend wêze.",
         storageError: "Bewarjen is net slagge. Kontrolearje de browserynstellingen en besykje it opnij.",
         vaultWrong: "Dy koade heart net by in puzel of stjer.", vaultAlreadyOpen: "Dizze stjer is al sammele.",
         vaultUnlocked: "Goed dien!", vaultComplete: "Alle fiif stjerren binne sammele!",
-        starCollectionLabel: "Sammele stjerren", starSudoku: "Sudoku", starSkittles: "Skittles", starMemory: "Kleurûnthâld", starMatching: "Plaatsjesmatching", starEdge: "Randkoade", starPending: "noch te sammeljen", starCollected: "sammele", starCollectedFeedback: "In stjer fertsjinne!",
+        starCollectionLabel: "Sammele stjerren", starSudoku: "Sudoku", starSkittles: "Skittles", starMemory: "Kleurûnthâld", starMatching: "Plaatsjespuzel", starEdge: "Randkoade", starPending: "noch te sammeljen", starCollected: "sammele", starCollectedFeedback: "In stjer fertsjinne!",
         locationsTitle: "Lokaasje-oanwizingen",
         secondLocationLabel: "Lokaasje 2 · demo", secondLocationCopy: "Sykje dêr nei A4-blêd 2 mei de Skittles-puzel.",
         thirdLocationLabel: "Lokaasje 3 · demo", thirdLocation: "By de resepteboeken yn de keuken", thirdLocationCopy: "Sykje dêr nei A4-blêd 3 mei it kleurûnthâldspul.",
@@ -624,7 +629,7 @@
         finishMessage: "Noflike krystdagen en in soad leafs <3",
         sequenceWon: "Alle sân rondes goed! Besjoch de lêste rige opnij of fier de koade yn.", matchWon: "Alle pearen fûn! De koade is {code}.",
         matchOrder: "De folchoarder op blêd 4 is: stjer = {star}, klok = {bell}, beam = {tree}.",
-        stageCopy: "Gean nei it plak hjirûnder en sykje A4-blêd 1. De koade boppe-oan dat blêd iepenet de sudoku hjir.",
+        stageCopy: "Gean nei it plak hjirûnder en sykje de slúf mei clueblêd 1. De koade boppe-oan it blêd iepenet de sudoku op de website.",
         memoryGame: "Kleurûnthâldspul · 7 rondes", memoryCopy: "Spielje sân rondes: earst in rige fan 1 kleur, dêrnei nije rigen fan 2 oant en mei 7 kleuren. Nei ronde 7 ferskynt it koadefjild.",
         showSequence: "Begjin ronde 1", watchAgain: "Besjoch dizze rige opnij", sequenceReady: "Begjin ronde 1 om de earste kleur te sjen.",
         roundWatching: "Ronde {n} fan 7: sjoch goed nei de kleuren…", yourTurn: "Jimme beurt: werhelje de rige fan {n} kleuren.",
@@ -645,7 +650,7 @@
 
       Object.assign(translations.nl, {
         codesSummary: "Codes aanpassen",
-        codesHelp: "Pas codes aan en bewaar ze in deze browser. De zevencijfercode bestaat uit de cijfers 4, 2, 8 en 6.",
+        codesHelp: "De startcode bestaat uit alle cijfers van de vier antwoorden achter elkaar. Stel de volledige code hier in. Codes worden in deze browser opgeslagen; de zevencijfercode gebruikt 4, 2, 8 en 6.",
         resetCodes: "Herstel standaardcodes",
         locationsSettingsSummary: "Verstopplekken aanpassen",
         locationsSettingsHelp: "Vul de vindplaatsen van de vier cluebladen in. De laatste plek wordt versleuteld op clueblad 1. Dit wordt alleen op dit apparaat opgeslagen; print de cluebladen opnieuw na een wijziging.",
@@ -667,9 +672,9 @@
         firstLocationLabel: "Eerste verstopplek",
         secondLocationLabel: "Tweede verstopplek",
         thirdLocationLabel: "Derde verstopplek",
-        firstLocationCopy: "Zoek daar naar A4-blad 1 met de sudoku.",
-        secondLocationCopy: "Zoek daar naar A4-blad 2 met de Skittles-puzzel.",
-        thirdLocationCopy: "Zoek daar naar A4-blad 3 met het kleurgeheugenspel.",
+        firstLocationCopy: "Zoek daar naar de envelop met clueblad 1.",
+        secondLocationCopy: "Zoek daar naar de envelop met clueblad 2.",
+        thirdLocationCopy: "Zoek daar naar de envelop met clueblad 3.",
         sheetTwo: "Clueblad 2 · Skittles",
         paperTwoCopy: "Tel de Skittles en gebruik de aanwijzingen op dit blad om de kleuren in de juiste volgorde te zetten.",
         nextCopy: "Los de opdrachten op de vier cluebladen op en verzamel alle sterren.",
@@ -678,7 +683,7 @@
       });
       Object.assign(translations.fy, {
         codesSummary: "Koades oanpasse",
-        codesHelp: "Pas de koades oan en bewarje se yn dizze browser. De koade fan sân sifers brûkt de sifers 4, 2, 8 en 6.",
+        codesHelp: "De startkoade bestiet út alle sifers fan de fjouwer antwurden efterinoar. Stel hjir de folsleine koade yn. Koades wurde yn dizze browser bewarre; de koade fan sân sifers brûkt 4, 2, 8 en 6.",
         resetCodes: "Standertkoades weromsette",
         locationsSettingsSummary: "Ferstopplakken oanpasse",
         locationsSettingsHelp: "Folje de ferstopplakken fan de fjouwer clueblêden yn. It lêste plak wurdt fersifere op clueblêd 1. Dit wurdt allinnich op dit apparaat bewarre; print de clueblêden opnij nei in feroaring.",
@@ -700,9 +705,9 @@
         firstLocationLabel: "Earste ferstopplak",
         secondLocationLabel: "Twadde ferstopplak",
         thirdLocationLabel: "Tredde ferstopplak",
-        firstLocationCopy: "Sykje dêr nei A4-blêd 1 mei de sudoku.",
-        secondLocationCopy: "Sykje dêr nei A4-blêd 2 mei de Skittles-puzel.",
-        thirdLocationCopy: "Sykje dêr nei A4-blêd 3 mei it kleurûnthâldspul.",
+        firstLocationCopy: "Sykje dêr nei de slúf mei clueblêd 1.",
+        secondLocationCopy: "Sykje dêr nei de slúf mei clueblêd 2.",
+        thirdLocationCopy: "Sykje dêr nei de slúf mei clueblêd 3.",
         sheetTwo: "Clueblêd 2 · Skittles",
         paperTwoCopy: "Tel de Skittles en brûk de oanwizingen op dit blêd om de kleuren yn de goede folchoarder te setten.",
         nextCopy: "Los de opdrachten op de fjouwer clueblêden op en sammelje alle stjerren.",
@@ -910,7 +915,7 @@
       const normalizeVaultCode = value => value.toLocaleLowerCase().replace(/[^a-z0-9]/g, "");
       function isValidCodes(values) {
         const allCodes = ["start", "sudokuGate", "skittlesGate", "memoryGate", "matchGate", ...answerKeys];
-        return /^\d{4}$/.test(values.start)
+        return /^\d{1,32}$/.test(values.start)
           && ["sudokuGate", "skittlesGate", "memoryGate", "matchGate"].every(key => /^\d{3}$/.test(values[key]))
           && /^[a-z ]+$/i.test(values.sudokuAnswer)
           && /^[a-z ]+$/i.test(values.skittlesAnswer)
@@ -1291,81 +1296,7 @@
         } else sequenceStatus.textContent = t("sequenceStep", { n: String(sequenceInput.length), total: String(sequence.length) });
       }));
 
-      const matchDeck = [
-        { picture: "★", name: "Ster", id: "star" }, { picture: "🔔", name: "Bel", id: "bell" }, { picture: "🎄", name: "Boom", id: "tree" },
-        { picture: "🎄", name: "Boom", id: "tree" }, { picture: "★", name: "Ster", id: "star" }, { picture: "🔔", name: "Bel", id: "bell" }
-      ];
-      const matchGrid = document.getElementById("match-grid");
-      const matchStatus = document.getElementById("match-status");
-      const useMatchCode = document.getElementById("use-match-code");
-      let matchOpen = [];
-      let matchedPairs = new Set();
-      let matchLocked = false;
-      let matchTimer;
-      let matchRound = 0;
-      function renderMatchCards() {
-        matchGrid.replaceChildren();
-        matchDeck.forEach((card, index) => {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "match-card";
-          button.dataset.index = String(index);
-          button.setAttribute("aria-label", `${language === "nl" ? "Kaart" : "Kaart"} ${index + 1}, ${language === "nl" ? "dicht" : "ticht"}`);
-          button.innerHTML = '<span class="sr-only">?</span>';
-          button.addEventListener("click", () => revealMatchCard(button, card));
-          matchGrid.append(button);
-        });
-      }
-      function revealMatchCard(button, card) {
-        if (matchLocked || button.disabled || button.classList.contains("revealed") || button.classList.contains("matched")) return;
-        button.classList.add("revealed");
-        button.setAttribute("aria-label", `${card.name}`);
-        button.textContent = card.picture;
-        matchOpen.push({ button, card });
-        if (matchOpen.length < 2) return;
-        matchRound++;
-        const [first, second] = matchOpen;
-        if (first.card.id === second.card.id) {
-          first.button.classList.add("matched");
-          second.button.classList.add("matched");
-          first.button.disabled = true;
-          second.button.disabled = true;
-          matchedPairs.add(first.card.id);
-          matchOpen = [];
-          matchStatus.textContent = matchedPairs.size === 3 ? t("matchWon", { code: codes.matchingAnswer }) : t("matchFound", { n: String(matchedPairs.size) });
-          if (matchedPairs.size === 3) useMatchCode.classList.add("visible");
-          return;
-        }
-        matchLocked = true;
-        matchStatus.textContent = t("matchWrong");
-        matchTimer = window.setTimeout(() => {
-          for (const item of matchOpen) {
-            item.button.classList.remove("revealed");
-            item.button.setAttribute("aria-label", `Kaart ${Number(item.button.dataset.index) + 1}, dicht`);
-            item.button.innerHTML = '<span class="sr-only">?</span>';
-          }
-          matchOpen = [];
-          matchLocked = false;
-          matchStatus.textContent = `${t("matchReady")} (${matchRound})`;
-        }, 800);
-      }
-      function resetMatchGame() {
-        window.clearTimeout(matchTimer);
-        matchOpen = [];
-        matchedPairs = new Set();
-        matchLocked = false;
-        matchRound = 0;
-        matchStatus.textContent = t("matchReady");
-        useMatchCode.classList.remove("visible");
-        renderMatchCards();
-      }
-      document.getElementById("reset-match").addEventListener("click", resetMatchGame);
-      useMatchCode.addEventListener("click", () => {
-        document.getElementById("match-answer").value = codes.matchingAnswer;
-        document.getElementById("match-answer").focus();
-      });
       document.getElementById("print-papers").addEventListener("click", () => window.print());
-      renderMatchCards();
       loadCodes();
       loadLocations();
       renderCodePresentation(true);

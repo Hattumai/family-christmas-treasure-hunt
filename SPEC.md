@@ -8,7 +8,7 @@ The current website is a playable implementation. Example locations, puzzles, an
 
 ## Confirmed requirements
 
-- The first puzzle is four simple, personal warm-up questions. For now, use Lorem ipsum-style placeholder questions. Players discuss them, take one digit from each answer, and enter the combined four-digit code in one field.
+- The first puzzle uses these four family questions: how many Christmas days there are; how often “Christmas” occurs in Michael Bublé's Spotify recording of “It's Beginning to Look a Lot Like Christmas”; the total number of Christmas trees in the household; and the sum of all birth years. Players put all digits from each answer together in question order and enter the complete code in one field.
 - After a correct start code, hide the warm-up questions and show the shared code field and grouped location clues.
 - The website is in Dutch by default and offers a Frisian language toggle.
 - Players enter clue-sheet access codes in the persistent shared code field. Do not reveal a puzzle before its own access code is entered. An access code reveals only its matching puzzle and never collects a star.
@@ -24,11 +24,11 @@ The current website is a playable implementation. Example locations, puzzles, an
 
 ## Game flow
 
-1. **Warm-up:** Players discuss four personal questions and combine one digit from each answer. A correct start code hides this section and reveals the shared code field and a grouped location-clue section.
-2. **Sheet 1 — Sudoku:** Find the first A4 sheet at the hall coat rack. Enter its access code in the shared field. Reveal only the Sudoku card, its answer field, and location 2 (living-room bookcase).
-3. **Sheet 2 — Skittles:** Find the sheet at location 2. Its access code reveals only the Skittles puzzle and location 3 (kitchen recipe books).
-4. **Sheet 3 — Colour memory:** Find the sheet at location 3. Its access code reveals the memory game and a hint to decode sheet 1's message; that decoded message points to location 4 (Christmas tree), where sheet 4 is placed.
-5. **Sheet 4 and meta clue:** Complete the matching game, then line up all four sheets and read the extra code across their upper edges. Enter it to collect the fifth star. The edge-code card appears after the four main puzzle answers are solved.
+1. **Warm-up:** Players discuss four personal questions and concatenate all digits from each answer in question order. A correct start code hides this section and reveals the shared code field and a grouped location-clue section.
+2. **Sheet 1 — Sudoku:** Find the envelope with the first clue sheet at the hall coat rack. Enter its access code in the shared field. Reveal only the Sudoku card, its answer field, and location 2 (living-room bookcase).
+3. **Sheet 2 — Skittles:** Find the envelope at location 2. Its access code reveals only the Skittles puzzle and location 3 (kitchen recipe books).
+4. **Sheet 3 — Colour memory:** Find the envelope at location 3. Its access code reveals the memory game and a hint to decode sheet 1's message; that decoded message points to location 4, where sheet 4 is placed.
+5. **Sheet 4 and meta clue:** Complete the matching game on the printed sheet and enter its answer code on the website. Then line up all four sheets and read the extra code across their upper edges. Enter it to collect the fifth star. The edge-code card appears after the four main puzzle answers are solved.
 6. **Finish:** When the five answer codes have collected all five stars, show the final greeting.
 
 The shared code field remains available after the warm-up for entering access codes and puzzle answer codes. Access codes reveal puzzle content; answer codes collect stars. Keep those two roles distinct in the UI and code validation.
@@ -40,10 +40,10 @@ The shared code field remains available after the warm-up for entering access co
 | 1. Sudoku | Sudoku with five differently coloured marked squares; answer instructions; the secret ciphertext; top-edge letter | Access code reveals the Sudoku answer field and second location | `CORAL YELLOW GREEN BLUE PURPLE` |
 | 2. Skittles | Count the Skittles and determine their colour order; mapping fragment; top-edge letter | Access code reveals a colour-order answer field | `GREEN YELLOW ORANGE RED PURPLE` |
 | 3. Colour memory | Explain the colour-to-number mapping; mapping fragment; top-edge letter | Access code reveals a seven-step colour-memory game and answer field | `4286482` |
-| 4. Picture matching | Explain the matching puzzle and answer order; top-edge letter | Access code reveals a working matching game and answer field | `375` |
+| 4. Picture matching | Play the matching puzzle and read its answer order; top-edge letter | Access code reveals only a code-entry field; the game is on the printed sheet | `375` |
 | Meta code | Read the four top-edge letters from sheets 1–4 in order | Enter the assembled code in the shared code field to collect the fifth star | `NOEL` |
 
-The current Sudoku mockup is a unique 4×4 puzzle. Its five coloured cells are blank; players solve the grid, then enter their colour names in reading order. The Sudoku and Skittles answer fields accept Dutch, Frisian, and English colour names. The memory game uses four colours with distinct audio tones: coral = 4, blue = 2, green = 8, and gold = 6. It has seven rounds of lengths 1 through 7; each round is a new sequence, and the seven-digit answer field appears only after round 7. After completing round 7, players can replay the final sequence while the answer field remains open. The final round corresponds to the configured answer code. The matching game uses three pairs (star, bell, and Christmas tree), mapped to 3, 7, and 5 respectively. These are prototype choices; the original requirement allows the colour game to use four or nine colours.
+The current Sudoku mockup is a unique 4×4 puzzle. Its five coloured cells are blank; players solve the grid, then enter their colour names in reading order. The Sudoku and Skittles answer fields accept Dutch, Frisian, and English colour names. The memory game uses four colours with distinct audio tones: coral = 4, blue = 2, green = 8, and gold = 6. It has seven rounds of lengths 1 through 7; each round is a new sequence, and the seven-digit answer field appears only after round 7. After completing round 7, players can replay the final sequence while the answer field remains open. The final round corresponds to the configured answer code. The printed matching game uses three pairs (star, bell, and Christmas tree), mapped to 3, 7, and 5 respectively; the website only accepts its resulting code.
 
 The current ciphertext is `ALCA ELC SV AVFMQEBBZ`, which decodes to **“KIJK BIJ DE KERSTBOOM”** using the mapping fragments on sheets 2 and 3. The current edge letters are `N`, `O`, `E`, and `L`.
 
@@ -64,13 +64,14 @@ All values below are examples for the prototype, not final hunt secrets. Access 
 | Matching-game answer | `375` |
 | Sheet-edge/meta answer | `NOEL` |
 
-The host code editor validates formats and requires all codes to be distinct after normalization. Current formats are: four digits for the start code; three digits for each access code; letters and spaces for Sudoku and Skittles; seven digits from `4`, `2`, `8`, and `6` for memory; four letters for the meta answer; and three digits for picture matching.
+The host code editor validates formats and requires all codes to be distinct after normalization. Current formats are: 1–32 digits for the concatenated start code; three digits for each access code; letters and spaces for Sudoku and Skittles; seven digits from `4`, `2`, `8`, and `6` for memory; four letters for the meta answer; and three digits for picture matching.
 
 ## Host setup and player view
 
 - The normal player page hides the code editor and A4 previews.
 - Add `?host=1` to the URL to reveal the host code overview and printable A4 previews.
 - Code and location edits are saved in the current browser's `localStorage`; reset controls restore the defaults. Settings do not sync to other devices.
+- The default start code remains `4826`; replace it in host settings with all digits from the family answers concatenated in question order before play.
 - Game progress is in-memory and resets on page reload; saved code settings remain.
 - Host mode is a convenience, not security. A static page cannot prevent players from inspecting its source or browser storage.
 - The A4 previews use the saved locations and generated cipher/mapping. Print the sheets again after changing locations.
@@ -84,12 +85,12 @@ The host code editor validates formats and requires all codes to be distinct aft
 
 ## Decisions still to make
 
-- Replace the Lorem ipsum personal questions and decide how their answers map to the start code.
+- Set the host's start code to all digits from the four family-question answers concatenated in question order before play.
 - Confirm real hiding places and exact location wording; the current defaults are the hall coat rack, living-room bookcase, kitchen recipe books, and Christmas tree.
 - Decide whether to keep the 4×4 Sudoku or use a larger grid; finalize the marked-cell colours and reading order.
 - Decide whether the Skittles are physical candies, pictured candies, or another prop, and write clues that determine their order.
 - Confirm whether the four-colour memory game should remain (the prototype now uses four tones and seven increasing rounds) or change to nine colours.
-- Decide what the picture-matching images are and how the result produces a code.
+- Finalize the picture-matching images and resulting code on the printable sheet.
 - Finalize all access codes, puzzle answers, letter mappings, and the upper-edge code.
 - Choose the actual Christmas treasure/surprise and the final handoff.
 - Remove all demo answer hints from player-facing printouts and test the finished A4 sheets in print.
